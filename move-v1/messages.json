@@ -1,0 +1,496 @@
+{
+  "pairs": [
+    {
+      "extTag": 19712,
+      "request": {
+        "versions": [
+          1
+        ]
+      },
+      "response": {
+        "version": 1,
+        "features": [
+          "streams",
+          "status",
+          "frame",
+          "roi",
+          "court",
+          "close",
+          "lease",
+          "motion",
+          "settings",
+          "record",
+          "route",
+          "changed"
+        ],
+        "roles": [
+          {
+            "role": "close",
+            "codec": "h264",
+            "width": 1920,
+            "height": 1080,
+            "fps": 30,
+            "audio": "aac"
+          },
+          {
+            "role": "wide",
+            "codec": "h264",
+            "width": 1280,
+            "height": 720,
+            "fps": 30,
+            "audio": "aac"
+          },
+          {
+            "role": "eptz",
+            "codec": "h264",
+            "width": 1280,
+            "height": 720,
+            "fps": 30,
+            "audio": "aac"
+          }
+        ],
+        "masks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "sports": [
+          "basketball",
+          "football"
+        ],
+        "minAreaPx2": 20000
+      }
+    },
+    {
+      "extTag": 19713,
+      "request": {
+        "op": "set",
+        "mask": 7
+      },
+      "response": {
+        "mask": 7,
+        "epoch": 2,
+        "port": 554,
+        "tracks": [
+          {
+            "role": "close",
+            "path": "/example/close",
+            "ready": true
+          },
+          {
+            "role": "wide",
+            "path": "/example/wide",
+            "ready": true
+          },
+          {
+            "role": "eptz",
+            "path": "/example/eptz",
+            "ready": true
+          }
+        ]
+      }
+    },
+    {
+      "extTag": 19717,
+      "request": {
+        "op": "acquire"
+      },
+      "response": {
+        "token": "demo-owner",
+        "owned": true,
+        "ttlMs": 3000
+      }
+    },
+    {
+      "extTag": 19714,
+      "request": {
+        "op": "set",
+        "token": "demo-owner",
+        "ifRev": 1,
+        "mode": "manual",
+        "rect": [
+          960,
+          540,
+          1920,
+          1080
+        ]
+      },
+      "response": {
+        "rev": 2,
+        "mode": "manual",
+        "rect": [
+          960,
+          540,
+          1920,
+          1080
+        ],
+        "valid": true,
+        "targetState": "idle"
+      }
+    },
+    {
+      "extTag": 19715,
+      "request": {
+        "op": "set",
+        "token": "demo-owner",
+        "ifRev": 1,
+        "sport": "basketball",
+        "composition": "action",
+        "area": "full",
+        "points": [
+          [
+            700,
+            460
+          ],
+          [
+            3010,
+            460
+          ],
+          [
+            3470,
+            1890
+          ],
+          [
+            350,
+            1890
+          ]
+        ]
+      },
+      "response": {
+        "sport": "basketball",
+        "composition": "action",
+        "area": "full",
+        "points": [
+          [
+            700,
+            460
+          ],
+          [
+            3010,
+            460
+          ],
+          [
+            3470,
+            1890
+          ],
+          [
+            350,
+            1890
+          ]
+        ],
+        "confirmed": true,
+        "rev": 2,
+        "mapping": {
+          "valid": true,
+          "version": 1
+        }
+      }
+    },
+    {
+      "extTag": 19716,
+      "request": {
+        "op": "set",
+        "token": "demo-owner",
+        "ifRev": 1,
+        "mode": "independent",
+        "target": [
+          900,
+          420,
+          540,
+          980
+        ],
+        "zoomPermille": 2000
+      },
+      "response": {
+        "mode": "independent",
+        "target": [
+          900,
+          420,
+          540,
+          980
+        ],
+        "zoomPermille": 2000,
+        "rev": 2,
+        "targetState": "locked",
+        "positionValid": true,
+        "moving": false,
+        "focused": true,
+        "stable": true,
+        "reason": ""
+      }
+    },
+    {
+      "extTag": 19716,
+      "request": {
+        "op": "set",
+        "token": "demo-owner",
+        "ifRev": 2,
+        "mode": "manual"
+      },
+      "response": {
+        "mode": "manual",
+        "target": [],
+        "zoomPermille": 2000,
+        "rev": 3,
+        "targetState": "idle",
+        "positionValid": true,
+        "moving": false,
+        "focused": true,
+        "stable": true,
+        "reason": ""
+      }
+    },
+    {
+      "extTag": 19718,
+      "request": {
+        "op": "move",
+        "token": "demo-owner",
+        "pan": 200,
+        "tilt": -500,
+        "zoom": 0
+      },
+      "response": {
+        "pan": 200,
+        "tilt": -500,
+        "zoom": 0,
+        "remainingMs": 300
+      }
+    },
+    {
+      "extTag": 19718,
+      "request": {
+        "op": "stop",
+        "token": "demo-owner"
+      },
+      "response": {
+        "pan": 0,
+        "tilt": 0,
+        "zoom": 0,
+        "remainingMs": 0
+      }
+    },
+    {
+      "extTag": 19719,
+      "request": {
+        "op": "list",
+        "scope": "close",
+        "cursor": ""
+      },
+      "response": {
+        "keys": [
+          "sharpness",
+          "zoomPermille"
+        ],
+        "next": ""
+      }
+    },
+    {
+      "extTag": 19719,
+      "request": {
+        "op": "set",
+        "token": "demo-owner",
+        "ifRev": 1,
+        "scope": "close",
+        "key": "sharpness",
+        "value": 52,
+        "persist": true
+      },
+      "response": {
+        "scope": "close",
+        "key": "sharpness",
+        "rev": 2,
+        "type": "integer",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "value": 52,
+        "default": 50,
+        "writable": true,
+        "canPersist": true,
+        "saved": true
+      }
+    },
+    {
+      "extTag": 19720,
+      "request": {
+        "op": "start",
+        "job": "00000000000000000000000000000001",
+        "role": "eptz"
+      },
+      "response": {
+        "job": "00000000000000000000000000000001",
+        "role": "eptz",
+        "state": "running",
+        "elapsedMs": 0,
+        "reason": "",
+        "fileId": "file-1",
+        "audio": "aac"
+      }
+    },
+    {
+      "extTag": 19721,
+      "request": {
+        "op": "start",
+        "job": "00000000000000000000000000000002",
+        "role": "close",
+        "destination": "example"
+      },
+      "response": {
+        "job": "00000000000000000000000000000002",
+        "role": "close",
+        "destination": "example",
+        "state": "running",
+        "elapsedMs": 0,
+        "reason": ""
+      }
+    },
+    {
+      "extTag": 19722,
+      "request": {
+        "op": "get"
+      },
+      "response": {
+        "epoch": 2,
+        "mask": 7,
+        "readyMask": 7,
+        "roiRev": 2,
+        "courtRev": 2,
+        "closeRev": 3,
+        "mapping": {
+          "valid": true,
+          "version": 1
+        },
+        "card": "ready",
+        "freeMiB": 4096,
+        "destinations": [
+          {
+            "id": "example",
+            "roles": [
+              "close",
+              "eptz"
+            ]
+          }
+        ],
+        "recordable": [
+          "wide",
+          "close",
+          "eptz"
+        ],
+        "recordCount": 1,
+        "routeCount": 1
+      }
+    },
+    {
+      "extTag": 19720,
+      "request": {
+        "op": "list",
+        "cursor": ""
+      },
+      "response": {
+        "jobs": [
+          {
+            "job": "00000000000000000000000000000001",
+            "role": "eptz",
+            "state": "running",
+            "elapsedMs": 5400,
+            "reason": "",
+            "fileId": "file-1",
+            "audio": "aac"
+          }
+        ],
+        "next": ""
+      }
+    },
+    {
+      "extTag": 19721,
+      "request": {
+        "op": "get",
+        "job": "00000000000000000000000000000002"
+      },
+      "response": {
+        "job": "00000000000000000000000000000002",
+        "role": "close",
+        "destination": "example",
+        "state": "running",
+        "elapsedMs": 7200,
+        "reason": ""
+      }
+    },
+    {
+      "extTag": 19720,
+      "request": {
+        "op": "stop",
+        "job": "00000000000000000000000000000001"
+      },
+      "response": {
+        "job": "00000000000000000000000000000001",
+        "role": "eptz",
+        "state": "completed",
+        "elapsedMs": 5400,
+        "reason": "",
+        "fileId": "file-1",
+        "audio": "aac"
+      }
+    },
+    {
+      "extTag": 19721,
+      "request": {
+        "op": "stop",
+        "job": "00000000000000000000000000000002"
+      },
+      "response": {
+        "job": "00000000000000000000000000000002",
+        "role": "close",
+        "destination": "example",
+        "state": "completed",
+        "elapsedMs": 7200,
+        "reason": ""
+      }
+    },
+    {
+      "extTag": 19717,
+      "request": {
+        "op": "release",
+        "token": "demo-owner"
+      },
+      "response": {
+        "token": "",
+        "owned": false,
+        "ttlMs": 0
+      }
+    }
+  ],
+  "events": [
+    {
+      "extTag": 19723,
+      "body": {
+        "epoch": 2,
+        "frame": 41,
+        "captureUs": 1000000,
+        "wideTs": 90000,
+        "eptzTs": 180000,
+        "rect": [
+          960,
+          540,
+          1920,
+          1080
+        ],
+        "rev": 2,
+        "flags": 7,
+        "reserved": 0
+      }
+    },
+    {
+      "extTag": 19724,
+      "body": {
+        "resource": "court",
+        "rev": 2
+      }
+    }
+  ]
+}
