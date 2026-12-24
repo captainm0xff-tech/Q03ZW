@@ -163,9 +163,32 @@ Status includes mode, target (empty when none), targetState as for ROI, position
 |---|---|
 | global | inputQuality (enum), shared across both inputs |
 | wide, close independently | style, whiteBalance, exposureMode, lossPolicy (enum), sharpness, contrast, saturation, hue, brightness, exposureCompensation, trackingSensitivity, smoothing (integer steps) |
-| close only | focusMode (enum), autoZoom (boolean), zoomPermille (integer) |
+| close only | focusMode (enum), autoZoom (boolean), zoomPermille (integer), zoomTravelMs (integer) |
 
 The panorama settings apply to both wide and its derived program. Settings survive app reconnection according to the returned state. A change requiring a stream restart must be rejected if it would interrupt an active incompatible job.
+
+#### Optical zoom travel time
+
+Discover `zoomTravelMs` with SETTINGS (0x4D07) in the `close` scope. A client must see `settings` in HELLO and find the key in `list` before offering a speed control. This optional setting affects optical zoom from wide to tele and back, including full-scale watch input. It does not change panorama ePTZ. Support for this setting does not imply support for MOTION or absolute zoom commands.
+
+The value is the requested full-stroke time in milliseconds at maximum input. Smaller values are faster. In the MOVE 1×–18× profile the range is 6000–30000 inclusive, step 1000, default 6000. Display 6–30 seconds. Offer 25 positions, with 6 seconds at the fast end. Partial moves and slower input have different durations. The target includes acceleration and deceleration. Actual travel may take longer for focus or mechanical protection. Settling and fine autofocus are separate. A settings write never starts motion. A move snapshots the setting when it starts, so a mid-move change applies on the next start.
+
+1. Send `{"op":"list","scope":"close","cursor":""}` and follow pagination. Hide the control if absent.
+2. Send `{"op":"get","scope":"close","key":"zoomTravelMs"}`. Use the returned integer bounds, step, value and revision. A read needs no lease.
+3. Acquire LEASE (0x4D05). On slider release send one `set` with that token and the last revision. In this profile `persist` must be false. The setting is shared across reconnects until reboot. Both `canPersist` and `saved` are false. Release the lease when finished.
+4. Display the acknowledged value. An identical write preserves the revision. For STALE read the setting and check ownership. INVALID includes off-step and out-of-range values. Unsupported persistence returns UNSUPPORTED. After a timeout read back before considering another write.
+
+Example request with a placeholder lease token
+
+```json
+{"op":"set","scope":"close","key":"zoomTravelMs","value":12000,"persist":false,"ifRev":1,"token":"demo-owner"}
+```
+
+Successful response
+
+```json
+{"scope":"close","key":"zoomTravelMs","value":12000,"rev":2,"type":"integer","min":6000,"max":30000,"step":1000,"default":6000,"writable":true,"canPersist":false,"saved":false}
+```
 
 ## Recording and output
 

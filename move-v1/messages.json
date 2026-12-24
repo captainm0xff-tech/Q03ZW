@@ -284,7 +284,8 @@
       "response": {
         "keys": [
           "sharpness",
-          "zoomPermille"
+          "zoomPermille",
+          "zoomTravelMs"
         ],
         "next": ""
       }
@@ -462,6 +463,54 @@
         "token": "",
         "owned": false,
         "ttlMs": 0
+      }
+    },
+    {
+      "extTag": 19719,
+      "request": {
+        "op": "get",
+        "scope": "close",
+        "key": "zoomTravelMs"
+      },
+      "response": {
+        "scope": "close",
+        "key": "zoomTravelMs",
+        "value": 6000,
+        "rev": 1,
+        "type": "integer",
+        "min": 6000,
+        "max": 30000,
+        "step": 1000,
+        "default": 6000,
+        "writable": true,
+        "canPersist": false,
+        "saved": false
+      }
+    },
+    {
+      "extTag": 19719,
+      "request": {
+        "op": "set",
+        "scope": "close",
+        "key": "zoomTravelMs",
+        "value": 12000,
+        "persist": false,
+        "ifRev": 1,
+        "token": "demo-owner"
+      },
+      "response": {
+        "scope": "close",
+        "key": "zoomTravelMs",
+        "value": 12000,
+        "rev": 2,
+        "type": "integer",
+        "min": 6000,
+        "max": 30000,
+        "step": 1000,
+        "default": 6000,
+        "writable": true,
+        "canPersist": false,
+        "saved": false
       }
     }
   ],
