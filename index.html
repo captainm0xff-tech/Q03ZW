@@ -62,6 +62,8 @@ article p.quick{display:flex;gap:7px 14px;flex-wrap:wrap;font-size:14px;align-it
 .quick a{font-weight:600;text-decoration:none;padding:5px 10px;border-radius:6px;background:var(--mint)}
 .quick a:hover{background:#c4eade}
 .quick+h2{margin-top:28px}
+article p.quick+p{margin:20px 0 0;padding:12px 16px;border-left:3px solid var(--a);background:var(--bg);font-size:15px}
+article p.quick+p strong a{display:block;width:fit-content;font-size:17px;margin-bottom:3px}
 article li{margin:10px 0;padding-left:.35em}
 ol,ul{padding-left:1.65em}
 li::marker{color:var(--a);font-weight:bold}
@@ -135,6 +137,7 @@ tr{break-inside:avoid}
 <main><div class="byline">Device protocol  /  1.0</div><article><h1>Q03ZW 设备通信协议</h1>
 <p><strong>V1.0</strong>　·　2026.11.24　·　BLE / TCP / RTSP / SRT / RTMP</p>
 <p class="quick"><a href="#camera-connection">连接相机</a><a href="#frames">帧格式</a><a href="#payload-lengths">载荷长度</a><a href="#section-008">蓝牙</a><a href="#section-045">TCP 控制</a><a href="#network-transmission">网络推流</a></p>
+<p><strong><a href="integration.html">第三方设备集成技术说明 ↗</a></strong>　按 A1–B6 查阅配网、控制、加密推流与兼容性。<a href="integration-en.html">English</a> · <a href="https://github.com/captainm0xff-tech/Q03ZW/blob/main/INTEGRATION.md">在 GitHub 阅读</a></p>
 <h2 id="overview">协议概览</h2>
 <table>
 <thead>
@@ -1390,7 +1393,7 @@ function drawer(open){
 }
 function updateLanguage(){
  language.textContent=t('English','简体中文');
- language.href=el('alternate')?'?lang='+t('en','zh')+(active?'#'+active:''):t('en.html','index.html')+(active?'#'+active:'');
+ language.href=(el('alternate')?'?lang='+t('en','zh'):'en.html')+(active?'#'+active:'');
 }
 function renderNav(){
  const term=query.value.trim().toLowerCase(),words=term.split(/\s+/);
@@ -1422,7 +1425,11 @@ function sync(){
  pending=false;
  const current=rows.filter(r=>r.node.getBoundingClientRect().top<125).pop();
  let id=current?current.id:'';
- if(scrollY+innerHeight>=document.body.scrollHeight-3&&rows.length)id=rows.at(-1).id;
+ if(scrollY+innerHeight>=document.body.scrollHeight-3&&rows.length){
+  // Several short sections may share the same final scroll position.
+  const linked=rows.find(r=>r.id===location.hash.slice(1));
+  id=linked&&linked.node.getBoundingClientRect().top>=parseFloat(getComputedStyle(root).scrollPaddingTop)-1?linked.id:rows.at(-1).id;
+ }
  if(active===id)return;
  active=id;updateLanguage();
  toc.querySelectorAll('.on').forEach(a=>{a.classList.remove('on');a.removeAttribute('aria-current')});
@@ -1478,6 +1485,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){if(query.value){query.value='';renderNav()}else{query.blur();drawer(false)}}
 });
 window.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(sync)}},{passive:true});
+window.addEventListener('hashchange',sync);
 window.addEventListener('resize',()=>{if(!compact())drawer(false);sync()});
 if(el('alternate')){
  const zh=article.innerHTML,en=el('alternate').innerHTML;

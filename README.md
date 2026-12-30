@@ -8,6 +8,8 @@
 
 [连接相机](#camera-connection) · [帧格式](#frames) · [载荷长度](#payload-lengths) · [蓝牙](#section-008) · [TCP 控制](#section-045) · [网络推流](#network-transmission)
 
+**[第三方设备集成技术说明 ↗](https://captainm0xff-tech.github.io/Q03ZW/integration.html)**　按 A1–B6 查阅配网、控制、加密推流与兼容性。[English](https://captainm0xff-tech.github.io/Q03ZW/integration-en.html) · [在 GitHub 阅读](INTEGRATION.md)
+
 <a id="overview"></a>
 
 ## 协议概览

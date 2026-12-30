@@ -8,6 +8,8 @@
 
 [Connect a camera](#camera-connection) · [Frames](#frames) · [Payload sizes](#payload-lengths) · [BLE](#section-008) · [TCP](#section-045) · [Streaming](#network-transmission)
 
+**[Third-party device integration guide ↗](https://captainm0xff-tech.github.io/Q03ZW/integration-en.html)**　Find setup, control, encrypted streaming and compatibility answers in A1–B6. [简体中文](https://captainm0xff-tech.github.io/Q03ZW/integration.html) · [Read on GitHub](INTEGRATION-EN.md)
+
 <a id="overview"></a>
 
 ## Protocol overview

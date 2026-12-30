@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="zh-CN" id="top"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>Zoomix Q03ZW — 第三方设备集成技术说明</title>
+<style>
+:root{--bg:#fafbfc;--ink:#152635;--soft:#526374;--line:#dce3e8;--a:#006d63;--mint:#e2f5ef;--nav:300px;--top:66px;--mono:Consolas,"SFMono-Regular",monospace;color:var(--ink);font:16px/1.74 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;scroll-padding-top:calc(var(--top) + 23px)}
+*{box-sizing:border-box}
+body{margin:0;background:white}
+a{color:var(--a);text-decoration:underline;text-underline-offset:.23em;text-decoration-color:#9fc8c2}
+a:hover{text-decoration-color:currentColor}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #48a59a;outline-offset:2px}
+header{position:sticky;z-index:5;top:0;background:white;border-bottom:1px solid var(--line)}
+.bar,.layout{max-width:1550px;margin:auto;display:flex}
+.bar{height:var(--top);align-items:center;padding:0 26px;gap:16px}
+.brand,.tools,.util,.byline{display:flex;align-items:center;gap:10px}
+.brand{color:var(--ink);font-weight:760;letter-spacing:-.03em;font-size:20px;white-space:nowrap;text-decoration:none}
+.brand svg{color:var(--a)}
+.tools{margin-left:auto;gap:8px}
+.tools a,.tools button,#menu{display:inline-flex;align-items:center;gap:7px;background:white;font-size:14px;line-height:1.3;text-decoration:none;color:#30465a;padding:8px 11px;border:1px solid var(--line);border-radius:8px;font-weight:550;min-height:36px}
+.tools a:hover,.tools button:hover,#menu:hover{background:var(--bg);border-color:#9bb8b6}
+#menu{display:none}
+#lang{color:var(--a);border-color:#aad4cc}
+.crumb{color:var(--soft);font-size:14px;border-left:1px solid var(--line);padding-left:16px}
+.layout{align-items:flex-start}
+aside{position:sticky;top:var(--top);height:calc(100vh - var(--top));height:calc(100dvh - var(--top));flex:0 0 var(--nav);padding:22px 15px 0 20px;border-right:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.search{display:flex;align-items:center;gap:8px;border:1px solid #ced9df;background:white;border-radius:8px;padding:8px 10px;color:var(--soft)}
+.search:focus-within{border-color:var(--a);box-shadow:0 0 0 2px #d8f3ed}
+.search input{min-width:0;width:100%;padding:0;background:none;outline:none;border:0;color:var(--ink);font-size:14px}
+.search svg{flex:none}
+kbd{font:13px/18px var(--mono);padding:0 5px;border:1px solid var(--line);border-radius:4px}
+#hint{padding:19px 9px 10px;color:var(--soft);font-size:12px;font-weight:650;letter-spacing:.07em}
+nav{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-bottom:44px}
+nav a{display:flex;gap:6px;justify-content:space-between;align-items:baseline;color:#47596b;font-size:13.5px;line-height:1.5;padding:7px 9px;border-radius:6px;text-decoration:none;margin:1px 2px;overflow-wrap:anywhere}
+nav a.lv2{font-weight:680;color:var(--ink);margin-top:6px}
+nav a.lv3{padding-left:17px}
+nav a.lv4{padding-left:28px;font-size:13px}
+nav a:hover{background:#edf1f4}
+nav a.on{color:#006459;background:#dcf2ec}
+nav code{white-space:nowrap;font:12px var(--mono);color:var(--a)}
+nav small{display:block;font-weight:400;color:var(--soft);margin-top:3px;font-size:12px}
+nav p{color:var(--soft);font-size:14px;padding:0 10px}
+main{min-width:0;width:100%;padding:42px clamp(30px,5vw,85px) 100px;max-width:1180px;margin:0 auto;overflow-wrap:anywhere}
+.byline{font:600 12px/1.6 var(--mono);color:var(--a);letter-spacing:.07em;text-transform:uppercase}
+.byline:before{content:'';width:24px;height:3px;background:#0b9c87}
+h1,h2,h3,h4{line-height:1.37;text-wrap:pretty;letter-spacing:-.02em}
+h1{font-size:clamp(28px,3vw,39px);margin:10px 0 13px}
+h2{font-size:26px;margin:48px 0 16px;padding-top:26px;border-top:1px solid var(--line)}
+h3{font-size:20px;margin:34px 0 12px}
+h4{font-size:17px;margin:24px 0 10px}
+h2 a,h3 a,h4 a{font-family:var(--mono);display:inline-block;text-decoration:none;opacity:.28;font-size:.78em;margin-left:10px}
+:is(h2,h3,h4):hover a,:is(h2,h3,h4):target a{opacity:1}
+:is(h2,h3,h4):target{color:var(--a)}
+article p{margin:12px 0;color:#2a4051}
+article h1+p{color:var(--soft);font-size:15px}
+article p.quick{display:flex;gap:7px 14px;flex-wrap:wrap;font-size:14px;align-items:center;color:transparent;margin:20px 0 0}
+.quick a{font-weight:600;text-decoration:none;padding:5px 10px;border-radius:6px;background:var(--mint)}
+.quick a:hover{background:#c4eade}
+.quick+h2{margin-top:28px}
+article p.quick+p{margin:20px 0 0;padding:12px 16px;border-left:3px solid var(--a);background:var(--bg);font-size:15px}
+article p.quick+p strong a{display:block;width:fit-content;font-size:17px;margin-bottom:3px}
+article li{margin:10px 0;padding-left:.35em}
+ol,ul{padding-left:1.65em}
+li::marker{color:var(--a);font-weight:bold}
+.box{margin:15px 0 24px;border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+table{width:100%;font-size:14px;line-height:1.55;border-collapse:collapse;text-align:left;overflow-wrap:normal}
+th{background:#eff4f6;font-weight:650;color:#344c60;white-space:nowrap}
+th,td{padding:11px 14px;vertical-align:top}
+td{min-width:78px;border-top:1px solid #e6ecef}
+td:first-child{font-weight:600;color:#254658;min-width:90px}
+td:last-child{min-width:170px}
+td a{font-weight:620}
+tr:hover td{background:#f4fbfa}
+code{font-family:var(--mono)}
+:not(pre)>code{font-size:.9em;border-radius:4px;padding:2px 4px;background:#eef4f6;color:#105563;overflow-wrap:anywhere}
+.code{background:#122536;border-radius:10px;overflow:hidden;margin:14px 0 20px}
+.code div{display:flex;align-items:center;justify-content:space-between;padding:7px 15px;font:600 12px/1.5 var(--mono);letter-spacing:.1em;color:#8dd4c8;background:#193248}
+.code button{color:#e0edf6;border:0;background:transparent;font:13px/1.5 system-ui;padding:3px 6px}
+.code button:hover{background:#304e64}
+pre{font:14px/1.64 var(--mono);overflow:auto;padding:16px 18px;color:#e3ecf3;margin:0;tab-size:4;white-space:pre}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:20px 0;font-size:14px;color:var(--soft)}
+::selection{background:#b2eade;color:#0d3131}
+#shade{display:none}
+@media(max-width:940px){
+:root{--top:58px}
+#menu{display:inline-flex}
+aside{display:none;position:fixed;left:0;width:min(360px,88vw);z-index:4;box-shadow:0 10px 30px #16263825}
+body.open aside{display:flex}
+body.open #shade{display:block;position:fixed;inset:var(--top) 0 0;background:#1b31435e;z-index:3}
+body.open{overflow:hidden}
+.bar{padding:0 16px;gap:12px}
+.crumb{display:none}
+main{padding:28px 5.5vw 64px}
+.search input{font-size:16px}}
+@media(max-width:640px){
+.bar{gap:8px;padding:0 11px}
+.tools{gap:5px}
+.tools #print,.tools #repo,.brand svg,kbd{display:none}
+.tools a,.tools button,#menu{font-size:13px;padding:7px 9px}
+.brand{font-size:17px}
+h2{font-size:22px}
+h3{font-size:18px}
+article p.quick{gap:7px}
+pre{font-size:13px}
+th,td{padding:9px 10px}
+.box{scrollbar-width:thin}}
+@media print{
+header,aside,.code div,#shade,.byline,.quick,a.perma{display:none!important}
+main{padding:0;max-width:none}
+:root{font-size:11pt}
+pre{white-space:pre-wrap;font-size:9pt;color:black}
+.code,.box,pre{overflow:visible;background:none}
+table{font-size:9pt;overflow-wrap:anywhere;table-layout:fixed}
+td,th,td:first-child,td:last-child{min-width:0;white-space:normal;padding:4px}
+h2,h3,h4{break-after:avoid}
+tr{break-inside:avoid}
+}
+</style></head>
+<body>
+<header><div class="bar">
+<button id="menu" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 4h16M2 10h16M2 16h16"/></svg></button>
+<a href="#top" class="brand"><svg width="31" height="31" viewBox="0 0 36 36" fill="none"><rect rx="10" width="36" height="36" fill="currentColor"/><circle cx="18" cy="18" r="10" stroke="white" stroke-width="2"/><path d="m13 9 10 18M8 18h20M13 27 23 9" stroke="white" stroke-width="1.5"/><circle cx="18" cy="18" r="5" fill="#006d63" stroke="#fff" stroke-width="2"/></svg>Q03ZW</a>
+<span class="crumb" id="crumb"></span>
+<div class="tools"><a id="repo" href="https://github.com/captainm0xff-tech/Q03ZW">GitHub ↗</a><button id="print"></button><a id="lang" href="integration-en.html">English</a></div>
+</div></header>
+<div class="layout"><div id="shade"></div>
+<aside id="sidebar">
+<label class="search"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg><input id="query" type="search" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
+<div id="hint" role="status"></div>
+<nav id="toc"></nav>
+</aside>
+<main><div class="byline">Integration guide  /  1.0</div><article><h1>Zoomix Q03ZW — 第三方设备集成技术说明</h1>
+<p><strong>Q03ZW · 协议 V1.0</strong>　适用于需要直接配置摄像机、控制拍摄和接收视频的第三方设备。</p>
+<p class="quick"><a href="#a1">首次配网</a><a href="#a2">局域网控制</a><a href="#a3">编码参数</a><a href="#a4">加密 SRT</a><a href="#a5">服务与端口</a><a href="#b1">状态与控制</a></p>
+<p><strong><a href="index.html#overview">查看完整协议与报文定义</a></strong>　本页按 A1–B6 说明集成步骤。请先读取目标固件的能力位。标为“待确认”的项目需要针对实际机型与固件版本验证。</p>
+<h2 id="start">接入顺序</h2>
+<ol>
+<li>通过 BLE 找到摄像机，核对序列号并取得 IP。仅在需要时更换 Wi-Fi。</li>
+<li>建立两条 TCP 连接，检查设备心跳里的序列号、版本及功能位。</li>
+<li>设置网络编码参数。需要本地预览时启动 RTSP，需要加密传输时单独配置 SRT。</li>
+<li>用接收端确认实际视频和音频，记录断线重连及断电后的结果。</li>
+</ol>
+<p><strong>集成边界</strong>　V1.0 提供本地控制与加密推流接口。若项目要求控制器独占、完全关闭其他网络服务或固定 1 秒关键帧间隔，请在选型阶段单独确认这三项。</p>
+<h2 id="required">A · 必需项</h2>
+<h3 id="a1">A1 · BLE 发现、配对与 Wi-Fi 配置</h3>
+<p><strong>识别摄像机</strong>　从 BLE 广播的 Manufacturer Specific Data 读取厂商 ID <code>0x005D</code>。原始字节为 <code>5D 00</code>，其后为 SN。若系统已将厂商 ID 单独返回，直接读取对应数据中的 SN。设备名称可改，厂商 ID 仅用于初筛。连接后核对服务 UUID 和 <code>0x07</code> 中的 <code>product_sn</code>。完整型号需联网后用 <a href="index.html#section-187">0x56</a> 读取 <code>acDeviceModelOuter</code>，广播没有独立的完整型号字段。</p>
+<table>
+<thead>
+<tr>
+<th>GATT 项目</th>
+<th>UUID</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wi-Fi 配网服务</td>
+<td><code>1B7E8251-2877-41C3-B46E-CF057C562023</code></td>
+<td>连接后发现</td>
+</tr>
+<tr>
+<td>AP / STA 配置</td>
+<td><code>ACA0EF7C-EEAA-48AD-9508-19A6CEF6B356</code></td>
+<td>写入 0x01 或 0x06，读取 0x03 或 0x04</td>
+</tr>
+<tr>
+<td>网络信息 V2</td>
+<td><code>90753043-6E40-4590-AFF6-5B48F6412E2F</code></td>
+<td>读取 0x07</td>
+</tr>
+</tbody>
+</table>
+<p><strong>报文与配对</strong>　<a href="index.html#frames">标准帧</a> 为 <code>55 AA | TAG | LENGTH | VALUE | XOR | F0</code>。TAG 和 LENGTH 各占 1 字节，LENGTH 为 VALUE 字节数。逐字节异或 TAG、LENGTH 和 VALUE。载荷按 1 字节对齐，多字节整数用小端序。新版 STA 配置帧共 252 字节，需确认 BLE 链路能传送完整帧。公开协议未规定强制配对、绑定、配对码及特征加密权限。传送网络凭据前，须核实目标固件的 BLE 安全要求。</p>
+<p><strong>连接或更换 Wi-Fi</strong></p>
+<ol>
+<li>控制端扫描网络或使用已知 SSID。V1.0 没有让摄像机返回附近热点列表的命令。</li>
+<li>读取 <a href="index.html#section-036">0x07</a>。若 SN、目标网络与可用 IP 均匹配，先尝试直接连接。支持上述 V2 特征的设备使用 <a href="index.html#section-025">0x06</a> 配网。</li>
+<li>按完整结构填写 <code>product_sn[24]</code>、<code>wifi_ssid[33]</code>、<code>wifi_password[64]</code>、<code>wifi_bssid[18]</code>、地区和视频参数。设置 <code>workstatus=1</code>、<code>distribution_network_sign=0</code>，DHCP 使用 <code>ip_state=0</code>。方括号表示字段字节容量。</li>
+<li>读取 <code>0x04</code> 确认 STA 模式。再读 <code>0x07</code>，等待 <code>wlan_ip</code> 有效，核对 SSID 和必要时的 BSSID，并验证 TCP 可达。切换期间等待，避免重复写入。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>wlan_state</th>
+<th>意义与处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x00</td>
+<td>Wi-Fi 错误。协议未细分密码错误、热点不可达和 DHCP 超时。</td>
+</tr>
+<tr>
+<td>0x01</td>
+<td>STA 模式。继续核实 IP 和连接。</td>
+</tr>
+<tr>
+<td>0x02</td>
+<td>AP 模式。可连接相机热点。</td>
+</tr>
+<tr>
+<td>0x03</td>
+<td>正在切换。稍后重读。</td>
+</tr>
+</tbody>
+</table>
+<p>换网可重新提交 <code>0x06</code>。要切回摄像机热点，写入 <a href="index.html#section-015">0x01</a>，设置 <code>workstatus=2</code>，<code>frequency_mode=0</code> 选 2.4 GHz，<code>1</code> 选 5 GHz。通过 <code>0x03</code> 和 <code>0x07</code> 确认。无需恢复出厂设置。协议未另设独立的配网模式命令。</p>
+<h3 id="a2">A2 · 局域网控制 API 与认证</h3>
+<p>Q03ZW 使用<a href="index.html#section-045">二进制 TCP 协议</a>。第三方控制器直接连接摄像机。V1.0 没有定义 HTTP 或 WebSocket 控制端点。</p>
+<table>
+<thead>
+<tr>
+<th>摄像机端口</th>
+<th>数据方向与时序</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TCP 19017</td>
+<td>客户端发送控制命令和升级包，接收相应回执。正常控制期间每秒发送一次 0x14，超过 10 秒未收到心跳时设备断开连接。</td>
+</tr>
+<tr>
+<td>TCP 19015</td>
+<td>客户端接收 0x16 设备心跳，通常每秒一次。</td>
+</tr>
+</tbody>
+</table>
+<p>两条连接均由客户端发起。按长度处理 TCP 拆包和粘包，按版本解析心跳。用 SN 匹配设备并检查报文校验。SN 和 XOR 校验不能证明控制端身份。公开协议未定义 API 密钥、令牌、TLS 或挑战应答流程。访问隔离见 <a href="#b4">B4</a>。</p>
+<h3 id="a3">A3 · 视频编码、时延与音频</h3>
+<p>BLE 配网命令 <code>0x01</code> 和 <code>0x06</code> 可携带基础分辨率、码率和帧率。联网后读取 <code>0x16</code>，在 <code>BitMaskByte3.bit1=1</code> 时使用 <a href="index.html#section-238">0x6A</a> 配置网络视频。旧版 <a href="index.html#section-058">0x12</a> 可用字段较少。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>字段和取值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>编码</td>
+<td><code>NetCodingTypeFormat</code> 取 0 为 H.264，1 为 H.265</td>
+</tr>
+<tr>
+<td>分辨率</td>
+<td><code>devvideoheight</code> 取 720、1080 或 2160</td>
+</tr>
+<tr>
+<td>帧率</td>
+<td><code>videofps</code> 填 25 或 30，单位 fps</td>
+</tr>
+<tr>
+<td>最高码率</td>
+<td><code>CodingMaxRate</code> 为 2–24 Mbps</td>
+</tr>
+<tr>
+<td>固定或动态码率</td>
+<td><code>CodingMinRate=0</code> 按最高码率固定。正值指定动态码率下限，单位为 kbps。</td>
+</tr>
+</tbody>
+</table>
+<p>例如，以下字段组合请求 H.264、1080p30、固定 8 Mbps。发送时仍需按协议填写 SN 和完整的 38 字节载荷，未使用字段填零。</p>
+<pre><code class="language-text">TAG                  = 0x6A
+devvideoheight       = 1080
+NetCodingTypeFormat  = 0
+videofps             = 30
+CodingMaxRate        = 8
+CodingMinRate        = 0
+</code></pre>
+<p><strong>时延和码率</strong>　请在所选输出上验证实际组合、CBR/VBR 行为和端到端延时。V1.0 未提供独立的 GOP 或 1 秒关键帧间隔、B 帧开关及编码器低延时设置。<a href="#a4">SRT 延时</a>仅针对传输。</p>
+<p><strong>音频</strong>　<a href="index.html#section-060">0x13</a> 可调音量、降噪，<code>audiomute=1</code> 静音，<code>0</code> 恢复声音。协议未提供删除音轨或设置音频编码码率的独立命令。</p>
+<p><strong>预览</strong>　按<a href="index.html#camera-encoding">启动流程</a>发送 <code>0x6A</code>，再发送 <code>0x14</code> 并保持 <code>pushstream=1</code>，随后通过 TCP 播放 <code>rtsp://&lt;camera-IP&gt;/ch1</code>。更换 IP 后重新建立两条控制连接和预览会话。</p>
+<h3 id="a4">A4 · SRT 启停、加密与并发</h3>
+<p>检查 <code>0x16</code> 中的 <code>BitMaskByte3.bit0</code>（扩展协议）、<code>BitMaskByte2.bit2</code>（SRT）及 <code>BitMaskByte2.bit3</code>（Caller）。使用 <a href="index.html#extended-frame">0x69 扩展帧</a>，EXT_LENGTH 和 EXT_TAG 用大端序，载荷仍为小端序。</p>
+<ol>
+<li>用 <a href="index.html#section-235">EXT_TAG 0x0002</a> 读取配置，请求载荷仅含 24 字节 SN。</li>
+<li>修改所需字段，用 <a href="index.html#section-232">EXT_TAG 0x0001</a> 发送完整的 <code>app_srt_t</code>，VALUE 为 430 字节，EXT_LENGTH 为 433。</li>
+<li>检查 <code>set_state</code>，0 成功，1 失败。回读配置并在接收端确认可解码。停止时保留其他配置，设置 <code>enable=0</code> 后写回。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>用法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>enable</code></td>
+<td>1 开，0 关</td>
+</tr>
+<tr>
+<td><code>mode</code></td>
+<td>0 Listener，摄像机监听。1 Caller，摄像机主动连接 <code>URL[60]</code> 所指定的目标。</td>
+</tr>
+<tr>
+<td><code>port_num</code></td>
+<td>选可用的非零 UDP 端口，避开 <a href="#a5">A5</a> 所列占用端口</td>
+</tr>
+<tr>
+<td><code>delay</code></td>
+<td>20–8000 ms</td>
+</tr>
+<tr>
+<td><code>StreamId[256]</code></td>
+<td>由接收端约定的流标识</td>
+</tr>
+<tr>
+<td><code>EncryAesType</code></td>
+<td>0 关闭加密，16 为 AES-128，24 为 AES-192，32 为 AES-256</td>
+</tr>
+<tr>
+<td><code>Passphrase[80]</code></td>
+<td>由控制端生成，在摄像机和接收端配置相同口令</td>
+</tr>
+</tbody>
+</table>
+<p><strong>建议配置</strong>　可从 Listener、UDP 9000、120 ms、AES-256 开始。每台摄像机使用安全随机源生成独立的 24 位 ASCII 字母数字口令，避免记录或显示口令。</p>
+<p><a href="https://github.com/Haivision/srt/blob/master/docs/API/API-socket-options.md#srto_passphrase">上游 SRT 库</a>规定加密口令为 10–80 个字符。Q03ZW 字段为 80 字节。为保留字符串结尾并兼容参考客户端，建议使用 10–79 位单字节 ASCII 字母和数字。完整字符集和边界长度须在目标固件验证。</p>
+<p><strong>并发观看</strong>　协议未规定最大接收端数量。可先按单个接收端设计，多人观看时由接收端分发。若需多个直连接收端，应以目标设备的并发测试为准。</p>
+<h3 id="a5">A5 · 网络服务、端口与关闭方式</h3>
+<table>
+<thead>
+<tr>
+<th>服务</th>
+<th>已知网络用途</th>
+<th>控制方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>控制与状态</td>
+<td>TCP 19017、19015，摄像机接收入站连接</td>
+<td>见 <a href="#a2">A2</a></td>
+</tr>
+<tr>
+<td>RTSP</td>
+<td>默认 TCP 554，本地音视频预览</td>
+<td><code>0x14</code> 的 <code>pushstream=0</code> 表示客户端停止请求视频</td>
+</tr>
+<tr>
+<td>SRT</td>
+<td>Listener 监听配置的 UDP 端口，Caller 主动连接目标</td>
+<td><a href="index.html#srt-network-transmission">0x69 / 0x0001</a> 设置 <code>enable=0</code></td>
+</tr>
+<tr>
+<td>RTMP / RTMPS</td>
+<td>按目标 URL 向外推流</td>
+<td><a href="index.html#section-161">0x36</a> 设置 <code>enable=0</code>，扩展版同时设 <code>PowerOnPushEn=0</code>，用 <code>0x37</code> 回读</td>
+</tr>
+<tr>
+<td>NDI</td>
+<td>取决于许可及固件，固定端口清单待确认</td>
+<td><a href="index.html#section-181">0x51</a> 设置 <code>enable=0</code>，用 <code>0x50</code> 回读</td>
+</tr>
+</tbody>
+</table>
+<p><strong>RTSP 访问限制</strong>　<a href="https://www.rfc-editor.org/rfc/rfc2326#section-3.2">TCP 554</a> 用于<a href="index.html#camera-rtsp">实时预览</a>。停止预览不能证明端口已关闭。部分固件提供认证能力标志，能力位的解释须按固件核实。V1.0 未明确提供关闭监听、设置密码或强制认证的完整接口。</p>
+<p><strong>清单范围</strong>　以上为协议定义的网络用途。SRT 禁用端口号为 <code>12023</code>、<code>52380</code>、<code>52381</code>、<code>59973</code>。占用标记不能证明端口对外开放。完整监听清单、NDI 端口、后台外连和云服务停用方式均需按目标固件核实。V1.0 没有统一关闭全部外连的命令。</p>
+<h3 id="a6">A6 · 设置在重启、耗尽电量及升级后的保留情况</h3>
+<p>协议记录了 Wi-Fi 工作模式的保存行为、<a href="index.html#section-221">0x66</a> 的网络配置保存及 <a href="index.html#section-167">0x37</a> 的 RTMP 配置回读。AP 模式跳过 0x66 写入。SRT 可回读，图像和编码参数的保留范围取决于固件。</p>
+<p>尚无法保证所有设置都能跨正常重启、电池耗尽和固件升级保留。应分别验证这三种情况。控制端可保存目标配置，重新连接后核对实际值，只补写有差异的可配置项。TCP 会话与预览需重新建立。</p>
+<h3 id="a7">A7 · 多摄像机发现</h3>
+<p>以 SN 为每台相机维护独立记录。通过 BLE 广播发现 SN，用 <code>0x07</code> 取得 IP 和 <code>DevVersion</code>，再用 <a href="index.html#section-187">0x56</a> 读取型号、无线和有线 IP 及 MAC。连接后用 <code>0x16</code> 核对 SN 和固件版本。IP 变化时重新发现，避免按设备名或旧 IP 误连。</p>
+<p>V1.0 尚未定义包含型号、SN 和版本的专用 mDNS 服务。仅使用局域网的控制器需另行维护设备地址，并在连接后核对身份信息。</p>
+<h2 id="important">B · 设备控制与运维</h2>
+<h3 id="b1">B1 · 电池、网络和视频状态</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>查询方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>电量、充电状态</td>
+<td><a href="index.html#section-064">0x16</a> 中 <code>batterycapacity</code> 为 0–100%，<code>chargingstate=1</code> 表示充电中</td>
+</tr>
+<tr>
+<td>固件版本</td>
+<td><code>version[16]</code></td>
+</tr>
+<tr>
+<td>预览编码</td>
+<td><code>devvideoheight</code>、<code>NetCodingType</code>、<code>fps</code>、<code>videoCodeRate</code>。实际传输速率需从接收端测量。</td>
+</tr>
+<tr>
+<td>镜头与录像</td>
+<td><code>afstate</code>、<code>ZoomPos</code>、<code>FocusPos</code>、<code>sd_state</code>、<code>sdRecordTime</code></td>
+</tr>
+<tr>
+<td>RTMP</td>
+<td><code>rtmp_stat</code>，或 <a href="index.html#section-191">0x5C</a> 的 <code>ConnectState=2</code> 表示已连接</td>
+</tr>
+</tbody>
+</table>
+<p>温度、Wi-Fi RSSI、SRT 实际连接状态和接收端数量没有明确的 V1.0 查询接口。BLE 信号强度无法代替 Wi-Fi RSSI。</p>
+<h3 id="b2">B2 · 镜头、曝光及自动功能</h3>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>命令及说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>变焦、聚焦</td>
+<td><a href="index.html#section-050">0x10</a> 支持变焦、自动和手动聚焦。<a href="index.html#section-194">0x5F</a> 控制区域聚焦。</td>
+</tr>
+<tr>
+<td>绝对位置与倍率</td>
+<td><a href="index.html#section-203">0x62</a> 先查询范围再设置位置。<a href="index.html#section-189">0x57</a> 返回含数字变焦的倍率。</td>
+</tr>
+<tr>
+<td>曝光</td>
+<td><a href="index.html#section-138">0x2D</a> 设置，<a href="index.html#section-212">0x64</a> 查询。手动模式要求 <code>BitMaskByte1.bit4=1</code>，设置 <code>mode=3</code>，快门 6–21、增益 0–14，均为协议档位。</td>
+</tr>
+<tr>
+<td>白平衡</td>
+<td><a href="index.html#section-147">0x30</a> 设置，0x31 查询</td>
+</tr>
+<tr>
+<td>防频闪</td>
+<td><a href="index.html#section-110">0x23</a> 设置，0x24 查询。<code>freq_mode</code> 为 0 关闭，1 选 50 Hz，2 选 60 Hz。</td>
+</tr>
+<tr>
+<td>画面</td>
+<td><a href="index.html#section-053">0x11</a> 调亮度、对比度、色调、饱和度和锐度。0x2A 调宽动态，0x2B 调背光补偿。</td>
+</tr>
+</tbody>
+</table>
+<p>手势字段 <code>gesture_alg_status</code> 为预留项。V1.0 未定义关闭自动构图、手势和语音控制的一组可用命令。交付前需核实目标固件是否提供这些功能及其默认状态。</p>
+<h3 id="b3">B3 · USB-C 供电与电源管理</h3>
+<p>USB-C 连续运行能力取决于机型、电源规格和负载，需做持续运行验证。V1.0 未明确提供禁止自动休眠、主动重启、待机或唤醒接口。<code>0x6D</code> 用于设备自动重启通知。</p>
+<p>如心跳 <code>BitMaskByte2.bit7=1</code>，可以通过 <a href="index.html#section-093">0x18</a> 远程关机。<strong>只关机时必须保持 <code>set_default=0</code> 并设置 <code>power_off=1</code>。</strong> 同一命令的 <code>set_default=1</code> 会请求恢复出厂设置。</p>
+<h3 id="b4">B4 · 是否可以只允许一台控制器修改设置</h3>
+<p>V1.0 没有覆盖 BLE 配网、局域网命令、App 和升级接口的独占绑定机制。SRT 加密用于保护媒体传输。若项目要求只允许指定设备修改设置，需另行核实所有控制入口的身份认证与授权。</p>
+<p>可使用隔离的 Wi-Fi 或带访问控制的 VLAN 限制局域网访问。BLE 权限仍需独立处理。</p>
+<h3 id="b5">B5 · 从第三方控制器更新固件</h3>
+<p>支持通过 TCP 19017 主动传输适配的官方固件。按 <a href="index.html#section-089">0x17</a> 发送 SN、<code>image_md5[33]</code> 和 <code>image_len</code>，紧接着发送指定长度的原始固件，不再加协议帧。传输期间不得插入心跳或其他控制报文。</p>
+<p><code>update_state</code> 返回 0 成功、1 失败、2 校验不匹配。重新连接后用 <code>0x16</code> 核对版本。MD5 用于传输校验，请通过受信渠道获取固件。<a href="https://github.com/captainm0xff-tech/Q03ZW/blob/main/CHANGELOG.md">协议更新记录</a>仅涵盖文档变化。产品固件发行日志、获取方式和关闭自动更新的选项需另行确认。</p>
+<h3 id="b6">B6 · USB-C 以太网适配器</h3>
+<p><a href="index.html#section-145">0x2F</a> 选择 USB 工作模式，0 为 UVC Device，1 为 Host（协议标注 PoE）。用 <code>0x56</code> 查询有线网络信息，用 <a href="index.html#section-221">0x66</a> 查询或设置 DHCP 和静态地址。</p>
+<p>有线网络配置会优先使用 <code>eth1</code>，其次为 <code>usb0</code>。协议没有列出经过认证的 USB-C 网卡或芯片型号，同时供电能力也需按具体适配器确认。</p>
+<p><a href="#top">返回顶部</a> · <a href="index.html#overview">完整协议</a> · <a href="integration-en.html">English</a></p>
+</article>
+<footer><a href="#top" id="back"></a>　·　<a href="https://github.com/captainm0xff-tech/Q03ZW/blob/main/CHANGELOG.md" id="log"></a>　·　Q03ZW V1.0</footer></main>
+</div>
+
+<script>
+'use strict';
+const el=id=>document.getElementById(id),root=document.documentElement;
+const article=document.querySelector('article'),toc=el('toc'),query=el('query'),menu=el('menu'),language=el('lang');
+let rows=[],active='',chinese=root.lang==='zh-CN',pending=false;
+const t=(a,b)=>chinese?a:b;
+const compact=()=>matchMedia('(max-width:940px)').matches;
+function drawer(open){
+ document.body.classList.toggle('open',open);
+ menu.setAttribute('aria-expanded',String(open));
+}
+function updateLanguage(){
+ language.textContent=t('English','简体中文');
+ language.href=(el('alternate')?'?lang='+t('en','zh'):'integration-en.html')+(active?'#'+active:'');
+}
+function renderNav(){
+ const term=query.value.trim().toLowerCase(),words=term.split(/\s+/);
+ const hits=rows.filter(r=>words.every(w=>r.search.includes(w)));
+ hits.sort((a,b)=>Number(b.title.toLowerCase().includes(term))-Number(a.title.toLowerCase().includes(term)));
+ toc.replaceChildren();
+ el('hint').textContent=term?t('匹配章节 · ','RESULTS · ')+hits.length:t('目录','CONTENTS');
+ for(const r of hits){
+  const a=document.createElement('a'),span=document.createElement('span');
+  const tag=r.title.match(/0x[\da-f]+/i);
+  a.href='#'+r.id; a.className='lv'+r.level;
+  span.textContent=r.title.replace(/\s*[(（]TAG 0x[\da-f]+[)）]$/i,'').replace(/^0x[\da-f]+ · /i,'');
+  a.append(span);
+  if(tag&&!span.textContent.includes(tag[0])){
+   const c=document.createElement('code');c.textContent=tag[0];a.append(c);
+  }
+  if(term&&!r.title.toLowerCase().includes(term)){
+   const i=r.body.toLowerCase().indexOf(words[0]);
+   const s=document.createElement('small');
+   s.textContent=(i>14?'…':'')+r.body.slice(Math.max(i-14,0),Math.max(i,0)+58)+'…';span.append(s);
+  }
+  if(r.id===active){a.classList.add('on');a.setAttribute('aria-current','location')}
+  toc.append(a);
+ }
+ if(!hits.length){const p=document.createElement('p');p.textContent=t('没有匹配的章节，请换用字段名或命令编号。','No matches. Try a field name or command ID.');toc.append(p)}
+ toc.scrollTop=0;
+}
+function sync(){
+ pending=false;
+ const current=rows.filter(r=>r.node.getBoundingClientRect().top<125).pop();
+ let id=current?current.id:'';
+ if(scrollY+innerHeight>=document.body.scrollHeight-3&&rows.length){
+  // Several short sections may share the same final scroll position.
+  const linked=rows.find(r=>r.id===location.hash.slice(1));
+  id=linked&&linked.node.getBoundingClientRect().top>=parseFloat(getComputedStyle(root).scrollPaddingTop)-1?linked.id:rows.at(-1).id;
+ }
+ if(active===id)return;
+ active=id;updateLanguage();
+ toc.querySelectorAll('.on').forEach(a=>{a.classList.remove('on');a.removeAttribute('aria-current')});
+ const a=Array.from(toc.children).find(x=>x.hash==='#'+active);
+ if(a){
+  a.classList.add('on');a.setAttribute('aria-current','location');
+  if(!query.value&&!compact()){
+   const box=toc.getBoundingClientRect(),pos=a.getBoundingClientRect();
+   if(pos.top<box.top||pos.bottom>box.bottom)toc.scrollTop+=pos.top-box.top-box.height*.33;
+  }
+ }
+}
+function setup(){
+ root.lang=t('zh-CN','en');document.title=article.querySelector('h1').textContent;
+ el('crumb').textContent=t('开发者文档','Developer documentation');
+ menu.setAttribute('aria-label',t('目录与搜索','Contents and search'));
+ el('print').textContent=t('打印','Print');
+ el('back').textContent=t('返回顶部 ↑','Back to top ↑');el('log').textContent=t('更新记录','Changelog');
+ query.placeholder=t('搜索命令、字段或正文','Search commands or fields');query.setAttribute('aria-label',query.placeholder);
+ query.value='';rows=[];active='';
+ for(const h of article.querySelectorAll('h2,h3,h4')){
+  let n=h.nextElementSibling,body='';
+  while(n&&!/^H[234]$/.test(n.tagName)){body+=' '+n.textContent;n=n.nextElementSibling}
+  body=body.replace(/\s+/g,' ').trim();
+  const title=h.textContent;
+  rows.push({title,id:h.id,level:h.tagName[1],node:h,body,search:(title+' '+body).toLowerCase()});
+  const a=document.createElement('a');a.className='perma';a.href='#'+h.id;a.textContent='#';a.setAttribute('aria-label',t('章节链接','Section link')+' · '+title);h.append(a);
+ }
+ for(const table of article.querySelectorAll('table')){
+  const box=document.createElement('div');box.className='box';table.replaceWith(box);box.append(table);
+ }
+ for(const pre of article.querySelectorAll('pre')){
+  const code=pre.querySelector('code'),wrapper=document.createElement('section'),tools=document.createElement('div'),copy=document.createElement('button');
+  wrapper.className='code';tools.textContent=code.className.replace('language-','').toUpperCase()||'TEXT';
+  copy.textContent=t('复制','Copy');tools.append(copy);pre.replaceWith(wrapper);wrapper.append(tools,pre);
+  copy.onclick=async()=>{
+   try{await navigator.clipboard.writeText(code.textContent);copy.textContent=t('已复制','Copied')}
+   catch{const sel=getSelection(),range=document.createRange();range.selectNodeContents(code);sel.removeAllRanges();sel.addRange(range);copy.textContent=t('请复制选中内容','Copy selection')}
+   setTimeout(()=>copy.textContent=t('复制','Copy'),1800)
+  }
+ }
+ renderNav();updateLanguage();
+ const target=el(location.hash.slice(1));if(target&&article.contains(target))target.scrollIntoView();
+ sync();
+}
+menu.onclick=()=>drawer(!document.body.classList.contains('open'));
+el('shade').onclick=()=>drawer(false);el('print').onclick=()=>window.print();
+toc.onclick=e=>{if(e.target.closest('a'))drawer(false)};
+query.oninput=renderNav;
+query.onkeydown=e=>{if(e.key==='Enter'&&toc.querySelector('a')){toc.querySelector('a').click();query.blur()}};
+document.addEventListener('keydown',e=>{
+ if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&document.activeElement!==query){e.preventDefault();if(compact())drawer(true);query.focus();query.select()}
+ if(e.key==='Escape'){if(query.value){query.value='';renderNav()}else{query.blur();drawer(false)}}
+});
+window.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(sync)}},{passive:true});
+window.addEventListener('hashchange',sync);
+window.addEventListener('resize',()=>{if(!compact())drawer(false);sync()});
+if(el('alternate')){
+ const zh=article.innerHTML,en=el('alternate').innerHTML;
+ function choose(english){chinese=!english;article.innerHTML=english?en:zh;setup()}
+ if(new URLSearchParams(location.search).get('lang')==='en'){chinese=false;article.innerHTML=en}
+ language.onclick=e=>{
+  e.preventDefault();const id=active;const url=new URL(location.href);url.searchParams.set('lang',t('en','zh'));url.hash=id;
+  try{history.replaceState(null,'',url)}catch{location.hash=id}
+  choose(chinese);if(!id)window.scrollTo(0,0)
+ }
+}
+setup();
+</script></body></html>
