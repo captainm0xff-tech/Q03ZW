@@ -1,0 +1,1493 @@
+<!doctype html>
+<html lang="zh-CN" id="top"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>Q03ZW 设备通信协议</title>
+<style>
+:root{--bg:#fafbfc;--ink:#152635;--soft:#526374;--line:#dce3e8;--a:#006d63;--mint:#e2f5ef;--nav:300px;--top:66px;--mono:Consolas,"SFMono-Regular",monospace;color:var(--ink);font:16px/1.74 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;scroll-padding-top:calc(var(--top) + 23px)}
+*{box-sizing:border-box}
+body{margin:0;background:white}
+a{color:var(--a);text-decoration:underline;text-underline-offset:.23em;text-decoration-color:#9fc8c2}
+a:hover{text-decoration-color:currentColor}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #48a59a;outline-offset:2px}
+header{position:sticky;z-index:5;top:0;background:white;border-bottom:1px solid var(--line)}
+.bar,.layout{max-width:1550px;margin:auto;display:flex}
+.bar{height:var(--top);align-items:center;padding:0 26px;gap:16px}
+.brand,.tools,.util,.byline{display:flex;align-items:center;gap:10px}
+.brand{color:var(--ink);font-weight:760;letter-spacing:-.03em;font-size:20px;white-space:nowrap;text-decoration:none}
+.brand svg{color:var(--a)}
+.tools{margin-left:auto;gap:8px}
+.tools a,.tools button,#menu{display:inline-flex;align-items:center;gap:7px;background:white;font-size:14px;line-height:1.3;text-decoration:none;color:#30465a;padding:8px 11px;border:1px solid var(--line);border-radius:8px;font-weight:550;min-height:36px}
+.tools a:hover,.tools button:hover,#menu:hover{background:var(--bg);border-color:#9bb8b6}
+#menu{display:none}
+#lang{color:var(--a);border-color:#aad4cc}
+.crumb{color:var(--soft);font-size:14px;border-left:1px solid var(--line);padding-left:16px}
+.layout{align-items:flex-start}
+aside{position:sticky;top:var(--top);height:calc(100vh - var(--top));height:calc(100dvh - var(--top));flex:0 0 var(--nav);padding:22px 15px 0 20px;border-right:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.search{display:flex;align-items:center;gap:8px;border:1px solid #ced9df;background:white;border-radius:8px;padding:8px 10px;color:var(--soft)}
+.search:focus-within{border-color:var(--a);box-shadow:0 0 0 2px #d8f3ed}
+.search input{min-width:0;width:100%;padding:0;background:none;outline:none;border:0;color:var(--ink);font-size:14px}
+.search svg{flex:none}
+kbd{font:13px/18px var(--mono);padding:0 5px;border:1px solid var(--line);border-radius:4px}
+#hint{padding:19px 9px 10px;color:var(--soft);font-size:12px;font-weight:650;letter-spacing:.07em}
+nav{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-bottom:44px}
+nav a{display:flex;gap:6px;justify-content:space-between;align-items:baseline;color:#47596b;font-size:13.5px;line-height:1.5;padding:7px 9px;border-radius:6px;text-decoration:none;margin:1px 2px;overflow-wrap:anywhere}
+nav a.lv2{font-weight:680;color:var(--ink);margin-top:6px}
+nav a.lv3{padding-left:17px}
+nav a.lv4{padding-left:28px;font-size:13px}
+nav a:hover{background:#edf1f4}
+nav a.on{color:#006459;background:#dcf2ec}
+nav code{white-space:nowrap;font:12px var(--mono);color:var(--a)}
+nav small{display:block;font-weight:400;color:var(--soft);margin-top:3px;font-size:12px}
+nav p{color:var(--soft);font-size:14px;padding:0 10px}
+main{min-width:0;width:100%;padding:42px clamp(30px,5vw,85px) 100px;max-width:1180px;margin:0 auto;overflow-wrap:anywhere}
+.byline{font:600 12px/1.6 var(--mono);color:var(--a);letter-spacing:.07em;text-transform:uppercase}
+.byline:before{content:'';width:24px;height:3px;background:#0b9c87}
+h1,h2,h3,h4{line-height:1.37;text-wrap:pretty;letter-spacing:-.02em}
+h1{font-size:clamp(28px,3vw,39px);margin:10px 0 13px}
+h2{font-size:26px;margin:48px 0 16px;padding-top:26px;border-top:1px solid var(--line)}
+h3{font-size:20px;margin:34px 0 12px}
+h4{font-size:17px;margin:24px 0 10px}
+h2 a,h3 a,h4 a{font-family:var(--mono);display:inline-block;text-decoration:none;opacity:.28;font-size:.78em;margin-left:10px}
+:is(h2,h3,h4):hover a,:is(h2,h3,h4):target a{opacity:1}
+:is(h2,h3,h4):target{color:var(--a)}
+article p{margin:12px 0;color:#2a4051}
+article h1+p{color:var(--soft);font-size:15px}
+article p.quick{display:flex;gap:7px 14px;flex-wrap:wrap;font-size:14px;align-items:center;color:transparent;margin:20px 0 0}
+.quick a{font-weight:600;text-decoration:none;padding:5px 10px;border-radius:6px;background:var(--mint)}
+.quick a:hover{background:#c4eade}
+.quick+h2{margin-top:28px}
+article li{margin:10px 0;padding-left:.35em}
+ol,ul{padding-left:1.65em}
+li::marker{color:var(--a);font-weight:bold}
+.box{margin:15px 0 24px;border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+table{width:100%;font-size:14px;line-height:1.55;border-collapse:collapse;text-align:left;overflow-wrap:normal}
+th{background:#eff4f6;font-weight:650;color:#344c60;white-space:nowrap}
+th,td{padding:11px 14px;vertical-align:top}
+td{min-width:78px;border-top:1px solid #e6ecef}
+td:first-child{font-weight:600;color:#254658;min-width:90px}
+td:last-child{min-width:170px}
+td a{font-weight:620}
+tr:hover td{background:#f4fbfa}
+code{font-family:var(--mono)}
+:not(pre)>code{font-size:.9em;border-radius:4px;padding:2px 4px;background:#eef4f6;color:#105563;overflow-wrap:anywhere}
+.code{background:#122536;border-radius:10px;overflow:hidden;margin:14px 0 20px}
+.code div{display:flex;align-items:center;justify-content:space-between;padding:7px 15px;font:600 12px/1.5 var(--mono);letter-spacing:.1em;color:#8dd4c8;background:#193248}
+.code button{color:#e0edf6;border:0;background:transparent;font:13px/1.5 system-ui;padding:3px 6px}
+.code button:hover{background:#304e64}
+pre{font:14px/1.64 var(--mono);overflow:auto;padding:16px 18px;color:#e3ecf3;margin:0;tab-size:4;white-space:pre}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:20px 0;font-size:14px;color:var(--soft)}
+::selection{background:#b2eade;color:#0d3131}
+#shade{display:none}
+@media(max-width:940px){
+:root{--top:58px}
+#menu{display:inline-flex}
+aside{display:none;position:fixed;left:0;width:min(360px,88vw);z-index:4;box-shadow:0 10px 30px #16263825}
+body.open aside{display:flex}
+body.open #shade{display:block;position:fixed;inset:var(--top) 0 0;background:#1b31435e;z-index:3}
+body.open{overflow:hidden}
+.bar{padding:0 16px;gap:12px}
+.crumb{display:none}
+main{padding:28px 5.5vw 64px}
+.search input{font-size:16px}}
+@media(max-width:640px){
+.bar{gap:8px;padding:0 11px}
+.tools{gap:5px}
+.tools #print,.tools #repo,.brand svg,kbd{display:none}
+.tools a,.tools button,#menu{font-size:13px;padding:7px 9px}
+.brand{font-size:17px}
+h2{font-size:22px}
+h3{font-size:18px}
+article p.quick{gap:7px}
+pre{font-size:13px}
+th,td{padding:9px 10px}
+.box{scrollbar-width:thin}}
+@media print{
+header,aside,.code div,#shade,.byline,.quick,a.perma{display:none!important}
+main{padding:0;max-width:none}
+:root{font-size:11pt}
+pre{white-space:pre-wrap;font-size:9pt;color:black}
+.code,.box,pre{overflow:visible;background:none}
+table{font-size:9pt;overflow-wrap:anywhere;table-layout:fixed}
+td,th,td:first-child,td:last-child{min-width:0;white-space:normal;padding:4px}
+h2,h3,h4{break-after:avoid}
+tr{break-inside:avoid}
+}
+</style></head>
+<body>
+<header><div class="bar">
+<button id="menu" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 4h16M2 10h16M2 16h16"/></svg></button>
+<a href="#top" class="brand"><svg width="31" height="31" viewBox="0 0 36 36" fill="none"><rect rx="10" width="36" height="36" fill="currentColor"/><circle cx="18" cy="18" r="10" stroke="white" stroke-width="2"/><path d="m13 9 10 18M8 18h20M13 27 23 9" stroke="white" stroke-width="1.5"/><circle cx="18" cy="18" r="5" fill="#006d63" stroke="#fff" stroke-width="2"/></svg>Q03ZW</a>
+<span class="crumb" id="crumb"></span>
+<div class="tools"><a id="repo" href="https://github.com/captainm0xff-tech/Q03ZW">GitHub ↗</a><button id="print"></button><a id="lang" href="en.html">English</a></div>
+</div></header>
+<div class="layout"><div id="shade"></div>
+<aside id="sidebar">
+<label class="search"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg><input id="query" type="search" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
+<div id="hint" role="status"></div>
+<nav id="toc"></nav>
+</aside>
+<main><div class="byline">Device protocol  /  1.0</div><article><h1>Q03ZW 设备通信协议</h1>
+<p><strong>V1.0</strong>　·　2026.11.24　·　BLE / TCP / RTSP / SRT / RTMP</p>
+<p class="quick"><a href="#camera-connection">连接相机</a><a href="#frames">帧格式</a><a href="#payload-lengths">载荷长度</a><a href="#section-008">蓝牙</a><a href="#section-045">TCP 控制</a><a href="#network-transmission">网络推流</a></p>
+<h2 id="overview">协议概览</h2>
+<table>
+<thead>
+<tr>
+<th>章节</th>
+<th>内容</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>标准帧与扩展帧</td>
+<td>组帧与校验</td>
+</tr>
+<tr>
+<td>2</td>
+<td>蓝牙控制及状态指令</td>
+<td>发现附近设备、配网、查询网络状态</td>
+</tr>
+<tr>
+<td>3</td>
+<td>TCP 控制协议</td>
+<td>控制设备、维护心跳、设置图像和音频参数</td>
+</tr>
+<tr>
+<td>4</td>
+<td>TCP 音视频传输</td>
+<td>局域网音视频传输</td>
+</tr>
+<tr>
+<td>5</td>
+<td>相机发现与连接</td>
+<td>从蓝牙扫描、IP 回读、配网到 TCP 连接和 RTSP 预览</td>
+</tr>
+<tr>
+<td>6</td>
+<td>SRT 与 RTMP 网络传输</td>
+<td>配置推流、回读参数和查询连接状态</td>
+</tr>
+</tbody>
+</table>
+<h2 id="version">协议版本</h2>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>版本</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V1.0 (2026.11.24)</td>
+<td>初版</td>
+</tr>
+</tbody>
+</table>
+<h2 id="frames">通用帧格式</h2>
+<p>以下两张表按实际发送顺序排列字段，可据此逐字节组帧、计算校验值。</p>
+<h3 id="standard-frame">标准帧</h3>
+<table>
+<thead>
+<tr>
+<th>帧头</th>
+<th>TAG</th>
+<th>LENGTH</th>
+<th>VALUE</th>
+<th>校验</th>
+<th>帧尾</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x55AA</td>
+<td>uint8_t</td>
+<td>uint8_t</td>
+<td>uint8_t *</td>
+<td>TAG、LENGTH、VALUE 逐字节异或，不含帧头和帧尾</td>
+<td>0xF0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="extended-frame">扩展帧</h3>
+<table>
+<thead>
+<tr>
+<th>帧头</th>
+<th>TAG</th>
+<th>EXT_LENGTH</th>
+<th>EXT_TAG</th>
+<th>HEAD CRC</th>
+<th>VALUE</th>
+<th>校验</th>
+<th>帧尾</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x55AA</td>
+<td>0x69</td>
+<td>uint16_t，高字节在前</td>
+<td>uint16_t，高字节在前</td>
+<td>从 TAG 到 EXT_TAG 逐字节异或</td>
+<td>uint8_t *</td>
+<td>除帧头、帧尾和本校验字节外，全部数据逐字节异或</td>
+<td>0xF0</td>
+</tr>
+</tbody>
+</table>
+<p>EXT_LENGTH 等于 EXT_TAG、HEAD CRC 和 VALUE 的总字节数。扩展帧允许 VALUE 超过 255 字节。</p>
+<p>VALUE 内的多字节数据采用小端序。</p>
+<h3 id="payload-lengths">关键载荷长度</h3>
+<p>标准帧总长为 VALUE 长度 + 6，扩展帧总长为 VALUE 长度 + 10，EXT_LENGTH 为 VALUE 长度 + 3。扩展头的长度与命令字采用大端序，VALUE 中多字节整数采用小端序。</p>
+<table>
+<thead>
+<tr>
+<th>接口</th>
+<th>结构或载荷</th>
+<th>VALUE 字节数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x10</td>
+<td>app_control_lens_t</td>
+<td>30</td>
+</tr>
+<tr>
+<td>0x11</td>
+<td>app_control_image_t</td>
+<td>29</td>
+</tr>
+<tr>
+<td>0x12</td>
+<td>app_control_state_t</td>
+<td>30</td>
+</tr>
+<tr>
+<td>0x1a</td>
+<td>app_set_time_t</td>
+<td>39</td>
+</tr>
+<tr>
+<td>0x21 / 0x22</td>
+<td>app_set_hdmi_t</td>
+<td>26</td>
+</tr>
+<tr>
+<td>0x30 / 0x31</td>
+<td>app_set_wb_t</td>
+<td>34</td>
+</tr>
+<tr>
+<td>0x36 / 0x37 旧版</td>
+<td>app_set_rtmp_t</td>
+<td>234</td>
+</tr>
+<tr>
+<td>0x36 / 0x37 扩展版</td>
+<td>app_set_rtmp_ext_t</td>
+<td>246</td>
+</tr>
+<tr>
+<td>0x65 请求</td>
+<td>app_set_Pre_t</td>
+<td>26</td>
+</tr>
+<tr>
+<td>0x65 响应</td>
+<td>app_get_pre_t</td>
+<td>30</td>
+</tr>
+<tr>
+<td>0x66</td>
+<td>app_set_networke_t</td>
+<td>75</td>
+</tr>
+<tr>
+<td>0x6a</td>
+<td>app_NetCodingParam_t</td>
+<td>38</td>
+</tr>
+<tr>
+<td>0x6c</td>
+<td>app_ImageRotateConf_t</td>
+<td>26</td>
+</tr>
+<tr>
+<td>EXT 0x01 / 0x02 响应</td>
+<td>app_srt_t</td>
+<td>430</td>
+</tr>
+<tr>
+<td>0x16 本文定义的字段</td>
+<td>dev_send_heartbeat_t</td>
+<td>150</td>
+</tr>
+<tr>
+<td>EXT 0x02 请求</td>
+<td>product_sn[24]</td>
+<td>24</td>
+</tr>
+<tr>
+<td>BLE 0x01</td>
+<td>app_set_dev_wifi_apmode_t</td>
+<td>34</td>
+</tr>
+<tr>
+<td>BLE 0x06</td>
+<td>app_set_dev_wifi_stamodeV2_t</td>
+<td>246</td>
+</tr>
+<tr>
+<td>BLE 0x03</td>
+<td>dev_apmode_ok_t</td>
+<td>76</td>
+</tr>
+<tr>
+<td>BLE 0x04</td>
+<td>dev_stamode_ok_t</td>
+<td>26</td>
+</tr>
+<tr>
+<td>BLE 0x07</td>
+<td>dev_ipV2_t</td>
+<td>246</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-000">1 协议说明</h2>
+<p>命令帧的主要字段如下。</p>
+<p>TAG 标识命令。</p>
+<p>LENGTH 表示 VALUE 的字节数，占 8 位，最大为 255。</p>
+<p>DATA 的定义见各命令。</p>
+<p>载荷大于 255 字节时使用扩展协议。</p>
+<p>EXT_LENGTH 为 EXT_TAG、HEAD CRC 和 VALUE 的总长度。</p>
+<p>EXT_TAG 指定命令，VALUE 携带相应载荷。</p>
+<h2 id="section-008">2 蓝牙控制与状态指令（BLE）</h2>
+<p>App 通过 BLE 发现和控制附近的 CPS 设备。载荷通常以设备序列号开头。</p>
+<pre><code class="language-c">#define AP_STA_UUID &quot;ACA0EF7C-EEAA-48AD-9508-19A6CEF6B356&quot;
+#define DEV_IP_V2_UUID &quot;90753043-6E40-4590-AFF6-5B48F6412E2F&quot;
+</code></pre>
+<p>主要使用以下两个蓝牙特征。</p>
+<p>1）向 AP_STA_UUID 写入 TAG 0x01 或 0x06 配置 AP 或 STA 模式。读取时设备返回 0x03 或 0x04。</p>
+<p>2）读取 DEV_IP_V2_UUID 时，设备返回 TAG 0x07。</p>
+<h3 id="section-015">2.1 配置 AP 模式（TAG 0x01）</h3>
+<h4 id="section-016">2.1.1 载荷说明</h4>
+<p>TAG 0x01 将已连接的设备配置为 AP 模式，使用 app_set_dev_wifi_apmode_t。</p>
+<h4 id="section-018">2.1.2 VALUE 结构定义</h4>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t workstatus; // 0x02: AP mode; other values currently have no defined meaning
+    uint8_t frequency_mode; // 0x0: 2.4 GHz band; 0x1: 5 GHz band
+    uint8_t set_unit_type; //0 default
+    uint16_t devVideoHeight; // Set resolution to 1080
+    uint8_t devVideoBitrate; // Set bitrate to 4 (unit: Mbs, as written in the source)
+    uint8_t videofps; // Actual frame rate; the current Q03ZW configuration uses 25 or 30, not a 0/1/2 enumeration
+    uint8_t CountryCode[3]; //(alpha-2 country codes defined by ISO 3166-1)
+} app_set_dev_wifi_apmode_t;
+</code></pre>
+<p>蓝牙扫描响应的 Device Name 及广播包中都包含 product_sn。</p>
+<p>请检查 product_sn 和 workstatus。任一错误都会使设备直接返回且不发通知，联调时应验证这一行为。</p>
+<p>1）切换模式期间设备忽略新命令且不通知。</p>
+<p>2）请求模式与当前模式相同时，设备直接返回、不执行操作，0x07 状态不变。</p>
+<p>3）请求模式不同时，0x07 的 wlan_state 先变为 0x03。成功后变为 0x02，失败为 0。设备保存最后请求的模式，下次启动时按该模式配网。</p>
+<h3 id="section-025">2.3 配置 STA 模式（TAG 0x06）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    char wifi_ssid[33];
+    char wifi_password[64];
+    char wifi_bssid[18]; // BSSID, for example: c2:9f:49:4e:f5:6a
+    uint8_t workstatus; // 0x01: station mode; other values currently have no defined meaning
+    uint8_t ip_state; // 0x0 dhcp
+    char wlan_ip[32];
+    char subnetmask[32];
+    char gateway[32];
+    uint8_t set_unit_type; //0 default
+    uint16_t devVideoHeight; // Set resolution to 1080
+    uint8_t devVideoBitrate; // Set bitrate to 4
+    uint8_t videofps; // Actual frame rate; the current Q03ZW configuration uses 25 or 30, not a 0/1/2 enumeration
+    uint8_t distribution_network_sign; // 0: configure the network and resolution; 1: read resolution settings only, without configuring the network
+    uint8_t CountryCode[3]; //(alpha-2 country codes defined by ISO 3166-1)
+} app_set_dev_wifi_stamodeV2_t;
+</code></pre>
+<p>注意事项</p>
+<p>1）旧版 STA 命令 0x02 的 SSID 和密码长度有限。新版 0x06 扩展了两者长度。</p>
+<p>2）0x06 必须与新版 BLE 特征 90753043-6E40-4590-AFF6-5B48F6412E2F 配合使用。支持该特征即支持扩展长度（20260626）。</p>
+<h3 id="section-030">2.4 AP 配置响应（TAG 0x03）</h3>
+<p>TAG 为 0x03，可用 sizeof 计算下列结构的载荷长度。</p>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    char wifi_ssid[30];
+    char wifi_password[20];
+    uint8_t workstatus; // 0x01: station mode; 0x02: AP mode; other values currently have no defined meaning
+    uint8_t reserved; // Reserved field
+} dev_apmode_ok_t;
+</code></pre>
+<h3 id="section-033">2.5 STA 配置响应（TAG 0x04）</h3>
+<p>TAG 为 0x04，可用 sizeof 计算下列结构的载荷长度。</p>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t workstatus; // 0x01: station mode; 0x02: AP mode; other values currently have no defined meaning
+    uint8_t reserved; // Reserved field
+} dev_stamode_ok_t;
+</code></pre>
+<h3 id="section-036">2.6 设备 IP 地址响应（TAG 0x07）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    char wlan_ip[32]; // Wireless IP address
+    uint8_t wlan_state; // Wireless interface mode: 0x0: Wi-Fi error; 0x01: station mode; 0x02: AP mode; 0x03: switching modes
+    char wifi_ssid[33];
+    char wifi_password[64];
+    char wifi_bssid[18]; // BSSID, for example: c2:9f:49:4e:f5:6a
+    uint8_t ip_state; // 0x0 dhcp 0x1 static ip
+    char subnetmask[32];
+    char gateway[32];
+    uint8_t BitMaskByte; // bit1: RTSP authentication supported
+    char DevVersion[8]; // Device firmware version
+} dev_ipV2_t;
+</code></pre>
+<p>注意事项</p>
+<p>1）旧版 IP 查询命令 0x05 的 SSID 和密码长度有限。0x07 支持扩展长度。</p>
+<p>2）0x07 必须与新版 BLE 特征 90753043-6E40-4590-AFF6-5B48F6412E2F 配合使用。支持该特征即支持扩展长度（20260626）。</p>
+<p>3）BitMaskByte 的能力位含义如下。</p>
+<p>bit4 表示支持扩展网络编码参数 0x6a。</p>
+<p>bit5 表示支持 RTMP H.265。</p>
+<h2 id="section-045">3 TCP 控制协议</h2>
+<p>协议结构按 1 字节对齐（#pragma pack(1)），禁止直接发送编译器默认对齐的结构。参见<a href="#payload-lengths">载荷长度表</a>。心跳如有本文未定义的尾部字段，按 LENGTH 跳过。</p>
+<pre><code class="language-c">typedef signed char sint8_t;
+typedef unsigned char uint8_t;
+typedef unsigned short uint16_t;
+typedef unsigned int uint32_t;
+#pragma pack(1)
+</code></pre>
+<p>蓝牙发现并完成 Wi-Fi 配网后，App 通过 TCP 套接字控制图像参数、工作模式、聚焦、变焦等。帧头、帧尾及校验按第 1 章处理，以下逐项定义 TAG 和 VALUE。</p>
+<p>1）设备 19017 端口接收控制命令、固件包，并回传部分命令和固件接收状态。App 建连时和推流状态变化时通过该端口上报推流状态。App 每秒发送一次保活心跳。超过 10 秒未收到心跳，设备断开连接并重新监听。</p>
+<p>2）设备通过 19015 端口每秒向 App 发送一次心跳。</p>
+<p>3）控制命令、状态响应和设备心跳均须携带 SN。建连时发送 TAG 0x6a 和 0x14 启动编码。</p>
+<h3 id="section-050">3.1 镜头控制（TAG 0x10）</h3>
+<p>当前 CA 仅处理 ctrlnum 0x1 至 0x4。afmode=2 表示区域聚焦，旧文档中的 Rack 已按实现修正。原说明中的 afmode=3（ToF）在已核查的 CA 中没有对应处理。</p>
+<p>TAG 为 0x10，可用 sizeof 计算下列结构的载荷长度。</p>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t afmode; // Current CA handling: 0: auto; 1: manual; 2: area focus; 3 has no handler
+    uint8_t focusctrl; // Focus control: 0: stop; 0x21~0x27: far; 0x31~0x37: near
+    uint8_t zoomctrl; // Zoom control: 0: stop; 0x21~0x27: tele; 0x31~0x37: wide
+    uint8_t presetact; // Preset action: 1: set; 2: clear; 3: call
+    uint8_t presetnum; // Preset number; currently supports 1~3
+    uint8_t ctrlnum; // 0x1: focus mode; 0x2: focus action; 0x3: zoom; 0x4: preset; current CA has no 0x5 PT handler
+} app_control_lens_t;
+</code></pre>
+<h3 id="section-053">3.2 图像控制（TAG 0x11）</h3>
+<p>对外字段名为 Hue。CA 成员仍叫 wbscene，读写分别使用 CFG_PARAM_E_HUE 和 BSP_SetHue。报文位置、类型、长度均不变。</p>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t brightness; // Brightness: 0~14
+    uint8_t contrast; // Contrast: 0~14
+    uint8_t Hue;
+    uint8_t saturation; // Saturation: 0~14
+    uint8_t sharpness; // Sharpness: 0~11
+} app_control_image_t;
+</code></pre>
+<p>注意事项</p>
+<p>1）Hue 表示色调，范围 0 至 14。</p>
+<p>同时将亮度、对比度、Hue、饱和度、锐度设为 0xFF 可恢复默认值。</p>
+<h3 id="section-058">3.3 设备状态控制（TAG 0x12）</h3>
+<p>videofps 填实际帧率。当前 CA 的 CH-NetsVideoFps 仅列出 25、30，默认 30。禁止填 0/1/2。0x6a 及蓝牙 AP/STA 配网转送给 CA 的帧率也遵守此规则。</p>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t video_type; // Reserved; set to 0
+    uint16_t devvideoheight; // Preview video height: 1080
+    uint8_t videoCodeRate; // Preview video bitrate; supports 4 Mbps
+    uint8_t NetCodingTypeFormat; // 0: H264 1:H265
+    uint8_t videofps; // Actual frame rate; the current Q03ZW configuration uses 25 or 30, not a 0/1/2 enumeration
+} app_control_state_t;
+</code></pre>
+<h3 id="section-060">3.4 音视频控制（TAG 0x13）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t audiovolume; // Volume
+    uint8_t audiomute; // Mute switch: 0: mute disabled; 1: mute enabled
+    uint8_t audio_alg_level; // Audio noise reduction level: 0: no algorithm; 1: low; 2: medium; 3: high
+} app_control_av_t;
+</code></pre>
+<h3 id="section-062">3.5 App 心跳应答（TAG 0x14）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t pushstream; // Device video streaming status: 0: not streaming; 1: streaming; 2: the app forwards this stream to a server
+} app_resp_heartbeat_t;
+</code></pre>
+<h3 id="section-064">3.6 设备心跳（TAG 0x16）</h3>
+<p>不同固件版本的心跳长度可能不同。同一固件版本长度固定。</p>
+<pre><code class="language-c">typedef struct {
+    app_control_image_t stImage;
+    uint16_t batterycapacity; // batterycapacity=0~100 represents a displayed battery level of 0~100%
+    uint8_t chargingstate; // Charging status: 1: charging; 0: not charging
+    uint8_t afstate; // 0: auto; 1: manual; 2: area focus
+    uint8_t presetstate[3]; // [0] through [2] correspond to presets 1 through 3; each element is 0: not set, 1: set
+    uint8_t audiovolume; // Volume
+    uint8_t audiomute; // Mute switch: 0: mute disabled; 1: mute enabled
+    uint8_t uvcstate; // Upper 4 bits: encoding type, 0: not encoding, 1: H.264, 2: MJPEG, 3: YUY2; lower 4 bits: encoded height, 0: not encoding
+    // 1:360 2:720 3:1080 4:2160
+    char version[16]; // Software version
+    uint16_t devvideoheight; // App preview video height
+    uint16_t hdmi_height; // HDMI output height; supports 720/1080/2160
+    uint8_t sd_state; // bit7: 0: not recording; 1: recording. bit0~bit6: 0: card inserted normally; 1: SD card absent, prompt the user to insert a card
+    // 2: SD card requires formatting; 3: SD card capacity below 1G; 4: SD card error
+    uint8_t audio_state; //0 mic; 1 line in
+    uint8_t audio_alg_level; // Audio noise reduction level: 0: no algorithm; 1: low; 2: medium; 3: high
+    uint8_t gesture_alg_status; // Gesture algorithm switch; reserved
+    char dev_name[24]; // Device name, maximum 24 bytes
+    uint8_t wdr; // Range: 0~5
+    uint8_t blc; // Range: 0~1
+    uint8_t image_style; // Image style: 0: default; 1: beauty
+    uint8_t spot_light_mode; // Exposure mode
+    uint8_t spot_light_value; // Exposure region value
+    uint8_t ndi_mode; // Reserved
+    uint8_t usb_mode; //0 device(UVC) 1 host(POE) ;
+    char eth_ip[32]; // Wired interface IP address; transmit all zeros if no cable is connected
+    uint8_t fps; // Actual frame rate; the current configuration uses 25 or 30
+    uint8_t hdmi_fps; // Not assigned by the current heart_beat_proc(); remains 0 after initialization and must not be interpreted as a valid frame rate
+    uint8_t rtmp_stat; // 0: disconnected; 1: streaming
+    uint8_t videoCodeRate; // Preview video bitrate: 2~24Mbps
+    uint16_t devVideoheightV2; // Reserved
+    uint8_t area_af_lock; // 0: unlock; 1: lock (added for Q03ZW)
+    uint8_t area_exp_lock; // 0: unlock; 1: lock (added for Q03ZW)
+    uint8_t BitMaskByte1; // bit0: 1 [portrait orientation] (added for Q03ZW)
+    uint32_t sdRecordTime; // Unit: seconds (SD card recording time) (added for Q03ZW)
+    uint16_t ZoomPos; // Current zoom position (added for Q03ZW)
+    uint16_t FocusPos; // Current focus position (added for Q03ZW)
+    uint8_t NetCodingType; // 0: H.264; 1: H.265 (added for Q03ZW)
+    uint32_t BitMaskByte2;
+    uint8_t AudioSource; // 1: LINE IN connector; 2: built-in MIC (added for Q03ZW, 20260603)
+    uint8_t BitMaskByte3; // bit0: 1 [0x69 extend protocol]
+} dev_send_heartbeat_t;
+</code></pre>
+<p>1）新增字段为 area_af_lock、area_exp_lock、BitMaskByte1、sdRecordTime、ZoomPos 和 FocusPos。</p>
+<p>2）BitMaskByte1.bit0=1 表示支持竖屏。</p>
+<p>3）BitMaskByte1.bit1=1 表示支持新版 RTMP 协议。支持时 App 全程使用新版，否则使用旧版（2025-10-17）。</p>
+<p>4）Q03ZW 竖屏分辨率也通过 devvideoheight 返回。</p>
+<p>5）BitMaskByte1.bit2=1 表示支持上电自动录制到 SD 卡（2025-10-20）。</p>
+<p>6）BitMaskByte1.bit3=1 表示可通过 0x12 设置编码格式和 fps（2025-10-29）。</p>
+<p>7）BitMaskByte1.bit4=1 表示可通过 0x2d 手动曝光、0x64 读取曝光参数，仅限 Q03ZW（2025-11-18）。</p>
+<p>8）BitMaskByte1.bit5=1 表示支持通过 0x1f 设置 SRT Caller。</p>
+<p>9）当前 CA 未定义也未设置 BitMaskByte1.bit6，该位保持 0。0x10 没有 ctrlnum=0x5 的 PT 控制处理，不能将该位解释为 PT 支持。</p>
+<p>10）BitMaskByte1.bit7=1 表示支持通过 0x67 强制格式化 SD 卡。</p>
+<p>11）BitMaskByte2 控制功能显示，值 1 表示支持。bit0 至 bit4 依次对应 NDI、RTSP、SRT、SRT Caller、RTMP。</p>
+<p>bit5 对应预置位，bit6 对应网络设置开关，bit7 对应 App 关机（TAG 0x18）。</p>
+<p>12）BitMaskByte3 的能力位如下。</p>
+<p>bit0=1 支持 0x69 扩展协议。</p>
+<p>bit1=1 支持 0x6a。</p>
+<p>bit2=1 支持 0x6b。</p>
+<p>bit3=1 支持 0x6c。</p>
+<p>bit4=1 支持 0x6d。</p>
+<p>bit5=1 支持 RTMP H.265 推流。</p>
+<p>bit6=1 支持 0x6e。</p>
+<p>batterycapacity 取 0 至 100，对应显示电量 0 至 100。</p>
+<p>batterycapacity=10 表示电量为 10%，应提示用户充电。</p>
+<h3 id="section-089">3.7 固件升级（TAG 0x17）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    char image_md5[33]; // MD5 of the firmware file
+    int32_t image_len; // Firmware file length
+} app_update_image_t;
+</code></pre>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t update_state; // 0: upgrade successful; 1: upgrade failed; 2: incorrect MD5
+} dev_update_state_t;
+</code></pre>
+<p>发送 app_update_image_t 后，App 紧接着通过 TCP 发送固件包原始数据，不添加第 1 章的帧格式，期间不得插入其他 TCP 控制包。设备使用 dev_update_state_t 返回升级状态。</p>
+<h3 id="section-093">3.8 恢复出厂设置（TAG 0x18）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t set_default; // 1: restore factory settings; other values are invalid
+    uint8_t power_off; // 1: power off; other values are invalid. Note : check heartbeat capabilities before using this field
+} app_set_default_t;
+</code></pre>
+<h3 id="section-095">3.9 录像控制（TAG 0x19）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t start_record; // 0: stop recording; 1: start recording
+    uint8_t sd_format; // 0: no operation; 1: format SD card
+} app_start_record_t;
+</code></pre>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t record_state; // 0: operation successful (recording or formatting); 1: SD card absent, prompt the user to insert a card; 2: formatting required; 3: SD card capacity below 1G; 4: SD card error
+} dev_record_state_t;
+</code></pre>
+<h3 id="section-098">3.10 时间同步（TAG 0x1a）</h3>
+<p>VALUE 固定 39 字节，Tformat 占 15 字节。使用时间戳时先清零结构，填写 mstime、timeZone 和 timeDelta，并把 Tformat.date[14] 明确设为 1。该字节为 0 时 CA 处理 14 位日期字符串。timeZone 是相对 UTC 的整小时偏移，东为正（如 +8），范围 -12 到 +12，无法表示半小时时区。timeDelta 为毫秒单位的 RTT。0 执行基础同步，正值小于 60 且优于上次 RTT 时按 RTT/2+33ms 补偿，负值不校时。</p>
+<p>建议使用 mstime 时间戳同步。</p>
+<p>App 发往设备的载荷</p>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    union {
+        char date[15]; // Date format
+        struct {
+            unsigned long long mstime; // 64-bit UTC timestamp (time zone 0), in milliseconds
+            signed char timeZone; // Integer hours, -12 to +12; positive east of UTC, for example +8 for Beijing time
+            short timeDelta; // Previous round-trip time (RTT) in ms; 0: baseline synchronization; a positive value must be below 60 to qualify for compensation
+        };
+    }Tformat;
+} app_set_time_t;
+</code></pre>
+<p>设备也用 TAG 0x1a 应答，结构如下。</p>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; //char product_sn[24] =&quot;CPS202302281025&quot;
+    uint8_t time_state; // 1: date format; 2: timestamp format; 0: invalid
+} dev_set_time_state_t;
+</code></pre>
+<p>时间同步响应结构</p>
+<h3 id="section-105">3.11 设置 HDMI 输出分辨率（TAG 0x21）</h3>
+<p>当前 CA 的设置载荷只有 product_sn[24] 和 hdmi_height，共 26 字节，不含 fps，不能设置帧率。</p>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint16_t hdmi_height; // Video encoding resolution; supports 720/1080/2160
+} app_set_hdmi_t;
+</code></pre>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t set_state; // 0: setting successful; 1: setting failed
+} set_hdmi_state_t;
+</code></pre>
+<h3 id="section-108">3.12 读取 HDMI 输出分辨率（TAG 0x22）</h3>
+<p>当前 CA 的回读响应同样为 26 字节，仅返回 product_sn 和 hdmi_height，不含 fps。</p>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint16_t hdmi_height; // Video encoding resolution; supports 720/1080/2160
+} app_get_hdmi_t;
+</code></pre>
+<h3 id="section-110">3.13 设置防频闪（TAG 0x23）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t freq_mode; // 0: outdoor mode, anti-flicker off; 1: 50 Hz; 2: 60 Hz
+} app_set_antiflicker_t;
+</code></pre>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t set_state; // 0: setting successful; 1: setting failed
+} set_antiflicker_state_t;
+</code></pre>
+<h3 id="section-113">3.14 读取防频闪（TAG 0x24）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t freq_mode; // 0: outdoor mode, anti-flicker off; 1: 50 Hz; 2: 60 Hz
+} app_get_antiflicker_t;
+</code></pre>
+<h3 id="section-115">3.15 设置设备名称（TAG 0x25）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    char dev_name[24]; // Device name, maximum 24 bytes; the final byte must be '\0'
+} app_set_devname_t;
+</code></pre>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t set_state; // 0: setting successful; 1: setting failed
+} set_devname_state_t;
+</code></pre>
+<p>设备名称采用 UTF-8。修改名称并重新联网后，BLE Local Name 更新为设备名，厂商数据包含 cps 和序列号。名称通过心跳同步到 App。</p>
+<h3 id="section-119">3.16 配置 NDI 许可（TAG 0x26）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    char ndi_license_name[64];
+    char ndi_license_id[64];
+} app_set_ndi_license_t;
+</code></pre>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t set_state; // 0: setting successful; 1: setting failed
+} set_ndi_license_state_t;
+</code></pre>
+<p>配置成功后，设备回传状态并自动重启，App 必须弹窗提示。失败时仅返回状态，不重启。将 ndi_license_name 和 ndi_license_id 均设为 &quot;set-default&quot; 可恢复出厂 NDI 许可，设备返回状态后自动重启，App 也须提示。</p>
+<h3 id="section-123">3.17 查询 NDI 许可（TAG 0x27）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    char ndi_license_name[64];
+    char ndi_license_id[64];
+} app_get_ndi_license_t;
+</code></pre>
+<h3 id="section-125">3.18 设置 TOF 状态（TAG 0x28）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t tof_enable; // 0: off; 1: on
+} app_set_tof_t;
+</code></pre>
+<h3 id="section-127">3.19 查询 TOF 状态（TAG 0x29）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t tof_enable; // 0: off; 1: on
+} app_get_tof_t;
+</code></pre>
+<h3 id="section-129">3.20 设置宽动态 WDR（TAG 0x2a）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t wdr; // Range: 0~5
+} app_set_wdr_t;
+</code></pre>
+<h3 id="section-131">3.21 设置背光补偿 BLC（TAG 0x2b）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t blc; // Range: 0~1
+} app_set_blc_t;
+</code></pre>
+<h3 id="section-133">3.22 切换图像风格（TAG 0x2c）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t image_style; // 0: default style; 1: beauty style
+} app_set_image_style_t;
+</code></pre>
+<p>注意事项</p>
+<p>1）新版界面的标准、户外、柔和、自定义分别对应 image_style 0x10、0x11、0x12、0x13。当前 ISP 尚未支持户外和柔和，App 暂不显示这两项。</p>
+<p>2）旧版 App 继续沿用上面的结构定义。</p>
+<h3 id="section-138">3.23 切换曝光模式（TAG 0x2d）</h3>
+<p>旧版</p>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t mode; // 0: average; 1: region exposure; 2: center exposure
+    uint8_t value; // Valid when mode=1; range: 0~34
+} app_set_spot_light_t;
+</code></pre>
+<p>新版，使用前核对心跳能力位</p>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t mode; // 0: average; 1: region exposure; 2: center exposure; 3: manual exposure
+    uint8_t value; // Valid when mode=1; range: 0~34
+    uint8_t shutter; // Shutter range: 6~21
+    uint8_t gain; // Gain range: 0~14
+} app_set_spot_light_t;
+</code></pre>
+<p>图像分为 7 列 5 行，共 35 区。曝光仅基于所选区域计算，序号 0 至 34 从左至右、从上至下排列。</p>
+<h3 id="section-145">3.24 设置 USB 工作模式（TAG 0x2f）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t usb_mode; //0 device(UVC) 1 host(POE);
+} app_set_usb_mode_t;
+</code></pre>
+<h3 id="section-147">3.25 设置白平衡（TAG 0x30）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t mode; //
+    uint8_t saturation; // Saturation
+    uint16_t color_temperature; // Color temperature
+    uint8_t chroma; // Chroma
+    uint8_t r_gain; // Red gain
+    uint8_t b_gain; // Blue gain
+    uint8_t wb_sensitivity; // White balance sensitivity
+    uint8_t one_click_trigger; // One-push trigger
+    uint8_t auto_white_balance_lock; // Lock in automatic white balance mode: 0: off; 1: on.
+} app_set_wb_t;
+</code></pre>
+<p>注意事项</p>
+<p>1）设置和回读沿用同一枚举。0x10 日光（CA 5000K）、0x11 白炽灯 3000K、0x12 荧光灯（CA 4500K）、0x13 阴影 7500K、0x14 阴天 6000K、0x15 自定义、0x16 自动。</p>
+<h3 id="section-151">3.26 读取白平衡（TAG 0x31）</h3>
+<p>mode 与 0x30 一致，取值 0x10 到 0x16。当前回读路径只填写 mode、color_temperature 和 auto_white_balance_lock，其他字段经 memset 清零，不能视为实测值。</p>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t mode;
+    uint8_t saturation; // Saturation
+    uint16_t color_temperature; // Color temperature
+    uint8_t chroma; // Chroma
+    uint8_t r_gain; // Red gain
+    uint8_t b_gain; // Blue gain
+    uint8_t wb_sensitivity; // White balance sensitivity
+    uint8_t one_click_trigger; // One-push trigger // 0: device; 1: host
+    uint8_t auto_white_balance_lock; // Lock in automatic white balance mode: 0: off; 1: on.
+} app_get_wb_t;
+</code></pre>
+<h3 id="section-153">3.27 设置录像码率（TAG 0x32）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t videoCodeRate; // Preview video bitrate; supports 2/4/8/16/32 Mbps
+    uint16_t devvideoheight; // Video format; supports 720/1080
+} app_set_CodeRate_t;
+</code></pre>
+<h3 id="section-155">3.28 读取录像码率（TAG 0x33）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t videoCodeRate; // Preview video bitrate; supports 2/4/8/16/32 Mbps
+    uint16_t devvideoheight; // Video format; supports 360/720/1080/2160
+} app_get_CodeRate_t;
+</code></pre>
+<h3 id="section-157">3.29 图像翻转（TAG 0x34）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t mountMode; // Mounting orientation: 0: upright; 1: inverted
+} app_set_MountMode_t;
+</code></pre>
+<h3 id="section-159">3.30 查询安装方向（TAG 0x35）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t mountMode; // Mounting orientation: 0: upright; 1: inverted
+} app_get_MountMode_t;
+</code></pre>
+<h3 id="section-161">3.31 配置 RTMP 推流（TAG 0x36）</h3>
+<p>以不含 NUL 的 300 字节 URL 为例，分三片发送，每片 url_size=300。每片的 url_offset 和内容字节数分别为 (0,128)、(128,128)、(256,44)。每片 LENGTH 均为 246。rtmp_url 尾部未用空间补零，CA 在重组后添加字符串结束符。</p>
+<p>设备对每片都用 TAG 0x36 返回 25 字节的 set_rtmp_state_t。set_state=0 表示收到该片，对末片还表示配置已生效。1 表示失败。所有分片到齐后才应用配置。等待本片响应后再发下一片。换连接或分片出错时从 offset=0 重新发送整个 URL，不支持中途续传。另查 0x5c 确认服务器连接状态。</p>
+<p>扩展 URL 在同一连接内顺序分片，首片 url_offset=0。后续偏移必须等于已接收的字节数，每片复制 min(128, url_size-url_offset) 字节。所有分片的 url_size、enable、PowerOnPushEn 必须相同。用户名、密码等其他设置取自首片。url_size 可以不含 NUL，也可以包含一个末尾 NUL，但不能超过 512，内嵌 NUL 后不得有数据。</p>
+<p>LENGTH 用于区分 234 字节的 app_set_rtmp_t 和 246 字节的 app_set_rtmp_ext_t，当前 CA 拒绝其他长度。BitMaskByte1.bit1 表示扩展 RTMP 支持。URL 须以 rtmp:// 或 rtmps:// 开头，主机、路径均非空，不含空格、控制字符或 DEL。当前 RTMP_URL_CAP 为 512，除结尾 NUL 外最多 511 字节，旧注释中的 4096 不适用。</p>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t enable; // RTMP switch: 0: off; 1: on
+    char rtmp_url[128]; // Streaming URL
+    char username[40]; // Username; initially defaults to NULL
+    char password[40]; // Password; initially defaults to NULL
+    uint8_t videoCodeRate; // Preview video bitrate; supports 2/4/8/16/32 Mbps; currently unused
+} app_set_rtmp_t;
+</code></pre>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t enable; // RTMP switch: 0: off; 1: on
+    char rtmp_url[128]; // Streaming URL
+    char username[40]; // Username; initially defaults to NULL
+    char password[40]; // Password; initially defaults to NULL
+    uint8_t videoCodeRate; // Preview video bitrate; supports 2/4/8/16/32 Mbps; currently unused
+    uint16_t url_size; // Length of the complete RTMP URL
+    uint16_t url_offset; // URLs longer than 128 bytes (rtmp_url[128]) require multiple transmissions. offset is the URL offset, starting at 0
+    uint8_t PowerOnPushEn; // 1: stream at power-on; 0: do not stream at power-on
+    uint8_t reserve[7];
+} app_set_rtmp_ext_t,app_get_rtmp_ext_t;
+</code></pre>
+<p>app_set_rtmp_ext_t 在 app_set_rtmp_t 基础上支持超过 128 字节的 URL，兼容已出货设备使用的旧协议。</p>
+<p>1）reserve[8] 缩为 reserve[7]，新增 PowerOnPushEn 指示上电推流（2025-10-15）。</p>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t set_state; // 0: setting successful; 1: setting failed
+} set_rtmp_state_t;
+</code></pre>
+<h3 id="section-167">3.32 查询 RTMP 推流信息（TAG 0x37）</h3>
+<p>按保存的配置返回。旧版 VALUE 为 234 字节，含 videoCodeRate。扩展版每片 246 字节，按 url_offset 递增，App 结合 url_size 重组。扩展响应中 url_size=0 表示空配置。</p>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t enable; // RTMP switch: 0: off; 1: on
+    char rtmp_url[128]; // Streaming URL
+    char username[40]; // Username; initially defaults to NULL
+    char password[40]; // Password; initially defaults to NULL
+    uint8_t videoCodeRate; // Matches the CA read-response structure
+} app_get_rtmp_t;
+</code></pre>
+<h3 id="section-169">3.33 设置 Tally 指示灯（TAG 0x38）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t enable; // Tally light switch: 0: off; 1: on
+} app_set_Tally_t;
+</code></pre>
+<h3 id="section-171">3.34 查询 Tally 指示灯（TAG 0x39）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t enable; // Tally light switch: 0: off; 1: on
+} app_get_Tally_t;
+</code></pre>
+<h3 id="section-173">3.35 设置点聚焦参数（TAG 0x3a）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    float x;
+    float y;
+} app_set_point_focus_t;
+</code></pre>
+<h3 id="section-175">3.36 强制恢复出厂设置（TAG 0x3b）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t enable; // Forced factory reset switch: 1: enable
+} app_set_force_default_t;
+</code></pre>
+<h3 id="section-177">3.37 读取 NDI 基础信息（TAG 0x50）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t enable; // NDI enabled: 0: disabled; 1: enabled
+    uint8_t EncodeProFile; // Encoding quality level: 1: ultra uhd; 2: ultra hd
+    //3.high uhd 4.high hd 5.medium uhd 6.medium hd 7.low
+    char NdiDeviceName[40]; // NDI device name
+    char NdiMainStreamName[40]; // NDI stream name
+} app_get_ndi_basic_info_t;
+</code></pre>
+<h3 id="section-179">3.38 读取 NDI 高级信息（TAG 0x52）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;BDG202302281025&quot;; assignment using strcpy is also supported
+    char group_name[40];
+    uint8_t multicast_enable; // Multicast: 0: disabled; 1: enabled
+    char multicast_ip[64]; // Multicast address
+    char multicast_netmask[64]; // Multicast netmask
+    uint8_t dis_server_enable; // Discovery server: 0: disabled; 1: enabled
+    char dis_server_ip[40]; // Discovery server address
+} app_get_ndi_high_level_info_t;
+</code></pre>
+<h3 id="section-181">3.39 设置 NDI 基础信息（TAG 0x51）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t enable; // NDI enabled: 0: disabled; 1: enabled
+    uint8_t EncodeProFile; // Encoding quality level: 1: ultra uhd; 2: ultra hd
+    //3.high uhd 4.high hd 5.medium uhd 6.medium hd 7.low
+    char NdiDeviceName[40]; // NDI device name
+    char NdiMainStreamName[40]; // NDI stream name
+} app_set_ndi_basic_info_t;
+</code></pre>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t set_state; // 0: setting successful; 1: setting failed
+} set_ndi_state_t;
+</code></pre>
+<h3 id="section-184">3.40 设置 NDI 高级信息（TAG 0x53）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;BDG202302281025&quot;; assignment using strcpy is also supported
+    char group_name[40];
+    uint8_t multicast_enable; // Multicast: 0: disabled; 1: enabled
+    char multicast_ip[64]; // Multicast address
+    char multicast_netmask[64]; // Multicast netmask
+    uint8_t dis_server_enable; // Discovery server: 0: disabled; 1: enabled
+    char dis_server_ip[40]; // Discovery server address
+} app_set_ndi_high_level_info_t;
+</code></pre>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t set_state; // 0: setting successful; 1: setting failed
+} set_ndi_state_t;
+</code></pre>
+<h3 id="section-187">3.41 查询网络接口信息（TAG 0x56）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;BDG202302281025&quot;; assignment using strcpy is also supported
+    char poeNCIp[16]; //poe network card ip addr
+    char poeNCMac[18]; // PoE network interface MAC address, for example: c2:9f:49:4e:f5:6a
+    char wifiNCIp[16]; //wifi network card ip addr
+    char wifiNCMac[18]; // Wi-Fi network interface MAC address, for example: c2:9f:49:4e:f5:6a
+    char acDeviceModelOuter[32]; // External model identifier
+} app_get_nicinfo_t;
+</code></pre>
+<h3 id="section-189">3.42 查询镜头信息（TAG 0x57）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;BDG202302281025&quot;; assignment using strcpy is also supported
+    float ZoomRatio; // Zoom ratio, including digital zoom
+} app_get_control_lens_t;
+</code></pre>
+<h3 id="section-191">3.43 RTMP 连接状态查询（TAG 0x5c）</h3>
+<pre><code class="language-c">//rtmp connect state:
+//ConnectState = 1 &quot;RTMP Server Status : Connect to server …&quot;
+//ConnectState = 2 &quot;RTMP Server Status : Connection success&quot;
+//ConnectState = 3 &quot;RTMP Server Status : Connection timeout&quot;
+//ConnectState = 4 &quot;RTMP Server Status : Disconnect with server&quot;
+//ConnectState = 5 &quot;RTMP Server Status : RTMP disable&quot;
+//ConnectState = 6 &quot;RTMP Server Status : RTMP enable&quot;
+typedef struct {
+    char product_sn[24]; //char product_sn[24]
+    uint8_t ConnectState; //rtmp Connection status
+    uint8_t reserve[3];
+} app_get_rtmp_state_t,app_set_rtmp_state_t;
+</code></pre>
+<p>由 App 主动查询，设备不主动上报，建议每秒一次。</p>
+<h3 id="section-194">3.44 区域聚焦（TAG 0x5f）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; //char product_sn[24]
+    uint8_t FocusLockState; //device response focus lock state:
+    // 0: unlock; 1: lock (indicates that focusing has finished)
+    uint8_t reserve[3];
+} app_set_focuslock_t;
+</code></pre>
+<p>仅在区域聚焦模式有效。</p>
+<h3 id="section-197">3.45 区域曝光补偿（TAG 0x60）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; //char product_sn[24]
+    sint8_t ExpCompLevel; // App sets the device exposure compensation level (signed value)
+    uint8_t applock; //app lock state: 0[unlock] 1[lock]
+    uint8_t reserve[2];
+} app_set_expcomp_t;
+</code></pre>
+<p>仅在区域曝光模式有效。</p>
+<h3 id="section-200">3.46 OSD 文字提示叠加（TAG 0x61）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; //char product_sn[24]
+    uint8_t OpCode; //Operate Code: 0[Set] 1[Get]
+    uint8_t DisplaySw; //prompt switch: 0[OFF] 1[ON]
+    char acPromptBuf[64]; //Prompt Content: Only Support ASCII
+    uint8_t DisplayPos; //Prompt Display Position: 0[Upper left] 1[Upper right] 2[Lower left] 3[Lower right]
+    uint8_t reserve[8];
+} app_Osd_SimplePrompt_t;
+</code></pre>
+<p>设置和查询均用 TAG 0x61，OpCode 区分操作。</p>
+<h3 id="section-203">3.47 变焦与聚焦绝对位置控制（TAG 0x62）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; //char product_sn[24]
+    uint8_t OpCode; //Operate Code: 0[Zoom Set] 1[Focus Set] 2[Get]
+    uint16_t ZoomRangeMin; //for get Zoom Min
+    uint16_t ZoomRangeMax; //for get Zoom Max
+    uint16_t FocusRangeMin; //for get Focus Min
+    uint16_t FocusRangeMax; //for get Focus Max
+    uint16_t ZoomCurPos; //for get or set zoom pos
+    uint16_t FocusCurPos; //for get or set focus pos
+    uint8_t ZoomSpeed; //Zoom Speed. range 1~7. default speed: 0
+    uint8_t FocusSpeed; //focus Speed. not used
+    uint16_t reserve[2];
+} app_ZF_AbsCtrl_t;
+</code></pre>
+<p>设置和查询均用 TAG 0x62，OpCode 区分操作。</p>
+<p>1）OpCode=0 设置变焦，1 设置聚焦，2 查询。</p>
+<p>2）暂不支持 FocusSpeed，请填 0。</p>
+<p>3）ZoomSpeed=0 使用设备默认速度。</p>
+<h3 id="section-209">3.48 SD 卡扩展命令（TAG 0x63）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; //char product_sn[24]
+    uint8_t OpCode; //Operate Code: 0[Set] 1[Get]
+    uint8_t PowerOnRecordEn; //Power On Record: 1 enable 0 disbale
+    uint8_t reserve[7];
+} app_SdCard_Extended_t;
+</code></pre>
+<p>1）新增 PowerOnRecordEn 控制上电自动录制，配合心跳 0x16 中 BitMaskByte1.bit2 使用（2025-10-20）。</p>
+<h3 id="section-212">3.49 查询曝光模式（TAG 0x64）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t mode; // 0: average; 1: region exposure; 2: center exposure; 3: manual exposure
+    uint8_t value; // Valid when mode=1; range: 0~34
+    uint8_t shutter; // Shutter range: 6~21
+    uint8_t gain; // Gain range: 0~14
+} app_set_spot_light_t;
+</code></pre>
+<p>图像按 7 列 5 行分成 35 区，只用选中区域测光。0 至 34 从左到右、从上到下排列。调用前检查心跳能力。查询参数时按原定义将请求字段留空。</p>
+<h3 id="section-216">3.50 相机预置位控制（TAG 0x65）</h3>
+<p>设置、清除、调用的有效预置位为 1 至 5，0 无效。PreCommand=0/1/2 分别清除、设置、调用，随后与 PreCommand=3 一样返回 1 至 5 号预置位状态。Preinfo[0] 到 Preinfo[4] 依次对应 1 至 5 号，Preinfo[5] 保留，当前为 0。</p>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t PrePosition; // Preset number, range 1 through 5; 0 is invalid
+    uint8_t PreCommand; // 0: clear; 1: set; 2: recall; 3: query presets 1 through 5; every operation returns the status array
+} app_set_Pre_t;
+</code></pre>
+<p>响应结构</p>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t Preinfo[6]; // [0] through [4] correspond to presets 1 through 5, 0: absent, 1: present; [5] is currently 0
+} app_get_pre_t;
+</code></pre>
+<h3 id="section-221">3.51 网络配置（TAG 0x66）</h3>
+<p>响应没有单独的 set_state 字段。收到结构后仍须验证结果。无效静态地址会导致 set_networke_info 失败。App 应比对回读和请求地址，DHCP 模式还需等待实际租约。</p>
+<p>NetDevType=0 选择 wlan0，有线优先 eth1，其次 usb0。SetOrGet=0 立即执行 ifconfig 和路由命令或启动 udhcpc，并保存设置。SetOrGet=1 只读。两条路径均读回所选接口的实时 IP、子网掩码、网关并返回同一结构。Wi-Fi AP 模式跳过设置，返回 Dhcp=1 和实际 AP 信息。更改 STA 地址可能断开控制连接，App 应使用新地址重连。指定 Wi-Fi 但找不到 wlan0 时会尝试有线接口，调用前请确认实际接口能力。</p>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t SetOrGet; // 0: set; 1: get. NetDevType must also contain a valid value when reading
+    uint8_t NetDevType; //0:wifi 1:poe
+    uint8_t Dhcp; // 0: DHCP; 1: static
+    uint8_t IpAddress[16]; // Static IP address; applies when Dhcp=1 and is ignored when Dhcp=0
+    uint8_t SubnetMask[16]; // Subnet mask; applies when Dhcp=1 and is ignored when Dhcp=0
+    uint8_t Gateway[16]; // Gateway; applies when Dhcp=1 and is ignored when Dhcp=0
+} app_set_networke_t;
+</code></pre>
+<p>0x66 设置和查询均用同一 TAG 返回 75 字节的 app_set_networke_t。响应为所选接口的实际 IP、子网掩码和网关，接口可能为有线或无线。</p>
+<h3 id="section-224">3.52 强制格式化 SD 卡（TAG 0x67）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; //
+    uint8_t OpCode; //Operate Code: 0[Set] 1[Response]
+    uint8_t FormatState; // Formatting status: 0: succeed
+} app_ForceSdFormat_t;
+</code></pre>
+<p>设置和应答均用 0x67，以 OpCode 区分操作（2026-04-21）。</p>
+<p>1）心跳的 BitMaskByte1.bit7 指示是否支持强制格式化。</p>
+<h3 id="section-228">3.53 扩展协议头（TAG 0x69）</h3>
+<pre><code class="language-c">typedef struct {
+    uint8_t OldTag; // OldTag = 0x69
+    uint16_t ExtLength; // Length including ExtTag, HeadXorCrc, and the payload
+    uint16_t ExtTag;
+    uint8_t HeadXorCrc; // Extended header checksum, excluding this field itself
+}app_ExtendedHead_t;
+</code></pre>
+<p>1）扩展协议支持超过 255 字节的载荷，见<a href="#section-000">协议说明</a>（2026.06.30）。</p>
+<p>2）心跳中 BitMaskByte3.bit0=1 表示支持 0x69 扩展协议。</p>
+<h4 id="section-232">3.53.1 设置 SRT 参数（EXT TAG 0x01）</h4>
+<p>使用 0x69 / EXT TAG 0x01。app_srt_t 的 VALUE 为 430 字节，EXT_LENGTH 为 433。delay 的单位为毫秒，范围 20 至 8000。响应为 EXT TAG 0x01 和 25 字节 set_srt_state_t，0 成功，1 失败。先检查 BitMaskByte3.bit0。</p>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; //char product_sn[24]
+    uint8_t enable; // SRT enabled: 0: disabled; 1: enabled
+    uint16_t port_num; // Port range: 0~65535. Ports 12023, 52380, 52381, and 59973 are already occupied and must not be sent
+    uint16_t delay; // SRT latency in ms, range 20 to 8000
+    uint8_t mode; // Mode: 0: LISTEN; 1: CALLER
+    char URL[60]; // URL used in CALLER mode
+    char StreamId[256]; // Stream ID
+    char Passphrase[80]; // Passphrase
+    uint32_t EncryAesType; // Encryption type: SRT_AES_MODE_E_NONE = 0; SRT_AES_MODE_E_128 = 16
+    // SRT_AES_MODE_E_192 = 24 SRT_AES_MODE_E_256 = 32
+} app_srt_t;
+</code></pre>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t set_state; // 0: setting successful; 1: setting failed. On failure, prompt the user that the port may be occupied and suggest trying another port
+} set_srt_state_t;
+</code></pre>
+<h4 id="section-235">3.53.2 查询 SRT 参数（EXT TAG 0x02）</h4>
+<p>请求仅含 24 字节 product_sn，EXT_LENGTH=27。响应为 EXT TAG 0x02 和 430 字节 app_srt_t，EXT_LENGTH=433。标准帧 0x20 的旧响应为 130 字节，解析时请区分。</p>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; //char product_sn[24]
+} app_get_t;
+</code></pre>
+<p>1）App 发送仅含 product_sn[24] 的 app_get_t，VALUE 长 24 字节。设备返回 EXT TAG=0x02 的 app_srt_t，VALUE 长 430 字节。</p>
+<h3 id="section-238">3.54 网络流编码参数（TAG 0x6a）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; // char product_sn[24] = &quot;CPS202302281025&quot;; assignment using strcpy is also supported
+    uint8_t video_type; // Unused
+    uint16_t devvideoheight; // Preview video height: 720, 1080, 2160
+    uint8_t CodingMaxRate; // Maximum encoding bitrate: 2~24 Mbps
+    uint8_t NetCodingTypeFormat; // Encoding format: 0: H.264; 1: H.265
+    uint8_t videofps; // Actual frame rate; the current Q03ZW configuration uses 25 or 30
+    uint16_t CodingMinRate; // Minimum encoding bitrate in Kbps, for example: 700 Kbps. A value of 0 selects a fixed bitrate determined by CodingMaxRate
+    uint8_t Reseved[6];
+} app_NetCodingParam_t;
+</code></pre>
+<p>1）新增 0x6a 设置网络编码参数，旧命令为 0x12。</p>
+<p>2）CodingMaxRate 对应旧命令的 videoCodeRate。</p>
+<p>3）CodingMinRate 设置动态码率下限。0 关闭动态码率。</p>
+<p>4）0x16 心跳中 BitMaskByte3.bit1=1 表示支持 0x6a。</p>
+<p>5）BLE IP 响应 0x07 的 BitMaskByte.bit4 表示支持 0x6a 扩展网络编码参数。</p>
+<h3 id="section-245">3.55 水平镜像与垂直翻转（TAG 0x6c）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; //char product_sn[24]
+    uint8_t SetOrGet; // 0: Get ability 1: Get Vaule 2: Set Value Mirror 3: Set Value Filp
+    uint8_t RotateState; // SetOrGet: Set --------- bit0: 1 Mirror On; 0 Mirror Off
+    // bit0: 1 Flip On; 0 Flip Off
+} app_ImageRotateConf_t;
+</code></pre>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; //char product_sn[24]
+    uint8_t SetOrGet; // 0: capabilities; 1: state; 2: mirror setting result; 3: flip setting result
+    uint8_t RotateState; // SetOrGet: Get ability ---------- bit0: 1 Support Mirror;
+    // bit1: 1 Support Flip
+    // SetOrGet: Get Vaule ---------- bit0: 1 Mirror On; 0 Mirror Off
+    // bit1: 1 Flip On; 0 Flip Off
+    // SetOrGet: Set Value ---------- 0: ok ; !0 fail
+} app_ImageRotateResp_t;
+</code></pre>
+<p>1）App 发送 app_ImageRotateConf_t 结构。</p>
+<p>SetOrGet=0 查询能力。bit0=1 支持水平镜像，bit1=1 支持垂直翻转。</p>
+<p>SetOrGet=1 查询当前状态。bit0 表示水平镜像，bit1 表示垂直翻转。</p>
+<p>SetOrGet=2 控制水平镜像。RotateState=1 开启，0 关闭。</p>
+<p>SetOrGet=3 控制垂直翻转。RotateState=1 开启，0 关闭。</p>
+<p>2）设备返回 app_ImageRotateResp_t。</p>
+<p>SetOrGet=0 时 RotateState 返回两项能力。能力不会动态变化，无需反复查询。</p>
+<p>SetOrGet=1 时 RotateState 返回当前状态。bit0 表示水平镜像，bit1 表示垂直翻转。</p>
+<p>SetOrGet=2 时 RotateState 返回镜像设置结果。0 成功，非零失败。</p>
+<p>SetOrGet=3 时 RotateState 返回翻转设置结果。0 成功，非零失败。</p>
+<p>3）0x16 心跳中 BitMaskByte3.bit3=1 表示支持 0x6c。</p>
+<p>4）按能力查询结果显示两个控件。当前 CA 返回 RotateState=0x03，镜像和翻转均支持，旧版仅支持镜像的注释不适用。</p>
+<h3 id="section-260">3.56 设备自动重启通知（TAG 0x6d）</h3>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; //char product_sn[24]
+    uint8_t SetOrGet; // 1: Device To APP(Notify)
+    // 2: App To Device(Response)
+    uint8_t RebootCause; // 1: VideoFps
+} app_DeviceReboot_t;
+</code></pre>
+<p>1）设备主动通知时 SetOrGet=1。RebootCause=1 表示帧率变化导致重启。</p>
+<p>2）App 应答须将 SetOrGet 置 2，并原样返回 RebootCause。</p>
+<p>3）0x16 心跳中 BitMaskByte3.bit4=1 表示支持 0x6d。</p>
+<h3 id="section-265">3.57 镜头自检（TAG 0x6e）</h3>
+<pre><code class="language-c">typedef enum tagLENS_SELF_CHECK_E
+{
+    LENS_SELF_CHECK_EXEC_OK, // Execution ok
+    LENS_SELF_CHECK_INIT_FAIL, // initialization failure
+    LENS_SELF_CHECK_RUNNING, // running
+    LENS_SELF_CHECK_EXEC_FAIL, // Execution failed
+    LENS_SELF_CHECK_NOT_SUPPORT, // Command not supported
+}LENS_SELF_CHECK_E;
+</code></pre>
+<pre><code class="language-c">typedef struct {
+    char product_sn[24]; //char product_sn[24]
+    uint8_t SetOrGet; // 1: App To Device
+    uint8_t Status; // Lens SelfCheck Status: LENS_SELF_CHECK_E
+} app_LensSelfCheck_t;
+#pragma pack()
+</code></pre>
+<p>1）App 下发和设备应答均使用 app_LensSelfCheck_t（2026.09.22）。</p>
+<p>2）App 指令中 SetOrGet=1，Status 可设为 0。</p>
+<p>3）设备应答中 SetOrGet=1，状态详见 LENS_SELF_CHECK_E。</p>
+<p>4）0x16 心跳中 BitMaskByte3.bit6=1 表示支持 0x6e。</p>
+<h2 id="section-272">4 TCP 音视频传输</h2>
+<p>添加设备后，App 通过标准 RTSP 使用 TCP 获取预览，地址格式为 <code>rtsp://ip/ch1</code>。</p>
+<h2 id="camera-connection">5 相机发现与连接</h2>
+<p>手机与相机接入同一 Wi-Fi 时，先通过蓝牙发现相机，回读 IP 和 Wi-Fi 信息，必要时重新配网。建立 TCP 控制与心跳连接，依次发送 0x6a 和 pushstream=1 的 0x14，再启动 RTSP 实时预览。</p>
+<h3 id="camera-discovery">5.1 蓝牙发现与设备识别</h3>
+<ol>
+<li>开启蓝牙，取得系统要求的扫描和连接权限，扫描附近 BLE 设备。</li>
+<li>解析厂商数据 Manufacturer Specific Data，用厂商 ID 0x005D 初筛。原始广播中前两个字节为 5D 00，之后是相机 SN，如 CPS202302281025。手机 API 已拆出厂商 ID 时，直接从对应数据取 SN。</li>
+<li>用 Local Name 展示名称，以 SN 区分设备。名称可改，单凭 CPS 前缀也无法确认相机。</li>
+<li>选定设备后连接 BLE，发现 GATT 服务并核实以下服务和特征。读取 IP 特征中的 product_sn，确认与广播 SN 一致，后续命令沿用该 SN。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>UUID</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>相机 Wi-Fi 配网服务</td>
+<td>1B7E8251-2877-41C3-B46E-CF057C562023</td>
+<td>建连后发现服务</td>
+</tr>
+<tr>
+<td>AP/STA 配网特征 AP_STA_UUID</td>
+<td>ACA0EF7C-EEAA-48AD-9508-19A6CEF6B356</td>
+<td>写入配网命令，读取模式响应</td>
+</tr>
+<tr>
+<td>IP 与网络信息特征 DEV_IP_V2_UUID</td>
+<td>90753043-6E40-4590-AFF6-5B48F6412E2F</td>
+<td>读取 0x07 响应帧</td>
+</tr>
+</tbody>
+</table>
+<p>扫描时解析厂商数据，连接后发现服务。广播中不一定出现服务 UUID。厂商 ID 用于初筛，GATT 服务及特征用于确认接口，SN 用于区分设备。</p>
+<h3 id="camera-network">5.2 读取 IP 与蓝牙配网</h3>
+<p>通过 GATT 读取 DEV_IP_V2_UUID，取得完整 TAG 0x07 帧，载荷为 dev_ipV2_t。校验帧头、长度、校验和帧尾，解析 product_sn、wlan_ip、wlan_state、wifi_ssid、wifi_bssid。格式见 <a href="#section-036">2.6 设备 IP 地址响应</a>。</p>
+<p>相机为 STA（wlan_state=0x01）、IP 有效且 Wi-Fi 信息与手机当前网络匹配时，使用此 IP 建立 TCP 连接。用 SSID 核对网络，如要确认某个接入点再比对 BSSID。即使 SSID 相同，也要通过实际 TCP 连接确认可达。</p>
+<p>尚无有效 IP 或网络不匹配时，通过蓝牙重新配网。</p>
+<ol>
+<li>向 AP_STA_UUID 写入 0x06，载荷为 app_set_dev_wifi_stamodeV2_t。填入相机 SN、手机当前 Wi-Fi 的 SSID、密码及所需网络参数。设置 workstatus=0x01、distribution_network_sign=0，DHCP 时 ip_state=0。见 <a href="#section-025">2.3 配置 STA</a>。</li>
+<li>等待切网，然后重读 IP 特征。切换中（wlan_state=0x03）或 IP 未就绪时继续等待。遇到错误或超时应核对配网参数。</li>
+<li>可读 AP_STA_UUID 的 0x04 响应确认 STA 模式。随后以 0x07 为准，确认有可用 IP，并核对 SN、IP 和 Wi-Fi 信息后再建立 TCP 连接。</li>
+</ol>
+<h3 id="camera-tcp">5.3 建立 TCP 控制与心跳连接</h3>
+<p>获得相机 IP 后，App 应主动建立并维持到同一台相机的两条 TCP 连接。</p>
+<table>
+<thead>
+<tr>
+<th>连接</th>
+<th>相机端口</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>控制连接</td>
+<td>19017</td>
+<td>发送 0x6a、0x14 等控制命令，接收状态响应。</td>
+</tr>
+<tr>
+<td>心跳连接</td>
+<td>19015</td>
+<td>接收设备 0x16 心跳，通常每秒一次，用于更新设备状态。</td>
+</tr>
+</tbody>
+</table>
+<p>在 19017 上发送 0x14，在 19015 上接收设备心跳。按字节流还原完整协议帧，处理粘包和分包。检查心跳及状态响应里的 SN。心跳长度可能随固件版本变化，同一版本长度固定。</p>
+<h3 id="camera-encoding">5.4 设置编码参数与启动编码</h3>
+<ol>
+<li>在 19017 发送 0x6a，按 app_NetCodingParam_t 填写目标 SN、预览分辨率、编码格式、帧率和码率。NetCodingTypeFormat 为 0 选 H.264，为 1 选 H.265。videofps 填 25 或 30。CodingMaxRate 单位为 Mbps，CodingMinRate 为 Kbps，0 关闭动态码率。保留字段填 0。见 <a href="#section-238">3.54 网络流编码参数</a>。</li>
+<li>随后在同一连接发送 0x14，载荷为 app_resp_heartbeat_t。填写 product_sn 并设置 pushstream=1 请求开始编码和预览。见 <a href="#section-062">3.5 App 心跳应答</a>。</li>
+<li>预览期间保持两条连接，按心跳间隔持续回复 0x14，保持 pushstream=1。19015 接收，19017 回复。</li>
+</ol>
+<h3 id="camera-rtsp">5.5 RTSP 实时预览</h3>
+<p>完成配置并启动编码后，用相机 IP 构造 RTSP 地址。</p>
+<p><code>rtsp://&lt;camera-IP&gt;/ch1</code></p>
+<p>选择支持相应编码格式的播放器或解码器，建立独立 RTSP 会话，音视频采用 TCP 传输。保持 19017 和 19015 两条连接。预览时若 IP 或 Wi-Fi 改变，应重读网络信息，重建 TCP，按 0x6a → 0x14（pushstream=1）→ RTSP 恢复预览。</p>
+<h2 id="network-transmission">6 SRT 与 RTMP 网络传输</h2>
+<p>本章汇总推流配置、回读和状态查询。结构与帧格式见第 3 章。按<a href="#camera-connection">第 5 章</a>完成联网后，通过 TCP 19017 发送全部控制命令，并携带目标相机 SN。</p>
+<h3 id="network-command-index">6.1 命令速查</h3>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>命令</th>
+<th>数据格式</th>
+<th>第 3 章定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>设置、启停 SRT</td>
+<td>TAG 0x69 / EXT TAG 0x01</td>
+<td>app_srt_t，扩展帧</td>
+<td><a href="#section-232">3.53.1 设置 SRT</a></td>
+</tr>
+<tr>
+<td>读取 SRT 配置</td>
+<td>TAG 0x69 / EXT TAG 0x02</td>
+<td>请求 app_get_t，应答 app_srt_t</td>
+<td><a href="#section-235">3.53.2 读取 SRT</a></td>
+</tr>
+<tr>
+<td>配置、启停 RTMP</td>
+<td>TAG 0x36</td>
+<td>app_set_rtmp_ext_t，标准帧携带扩展载荷</td>
+<td><a href="#section-161">3.31 配置 RTMP</a></td>
+</tr>
+<tr>
+<td>读取 RTMP 配置</td>
+<td>TAG 0x37</td>
+<td>扩展配置以 app_get_rtmp_ext_t 分片返回</td>
+<td><a href="#section-167">3.32 查询 RTMP</a></td>
+</tr>
+<tr>
+<td>查询 RTMP 连接状态</td>
+<td>TAG 0x5c</td>
+<td>app_set_rtmp_state_t / app_get_rtmp_state_t</td>
+<td><a href="#section-191">3.43 查询状态</a></td>
+</tr>
+</tbody>
+</table>
+<p>SRT 用扩展帧 TAG 0x69，以 EXT TAG 选择操作。RTMP 的扩展载荷仍通过标准帧 0x36 和 0x37 传输，扩展结构放在 VALUE 中。请分别按相应章节组帧。</p>
+<h3 id="srt-network-transmission">6.2 SRT 配置与回读</h3>
+<p>使用 <a href="#section-232">3.53.1</a> 的 0x69 / EXT TAG 0x01 配置 enable、mode、端口、延时、目标地址、Stream ID、密码和 AES 加密类型。Listener 和 Caller 共用命令，通过 mode 区分。</p>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>字段值</th>
+<th>连接行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Listener</td>
+<td>mode=0</td>
+<td>相机监听所设端口，等待接收端连接。</td>
+</tr>
+<tr>
+<td>Caller</td>
+<td>mode=1</td>
+<td>相机主动连接所设目标地址与端口。</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>读取配置时，发 <a href="#section-235">0x69 / EXT TAG 0x02</a>，仅携带 product_sn[24]，设备返回完整配置。</li>
+<li>启动传输时，填入完整配置，设置 enable=1，发送 EXT TAG 0x01。delay 单位为毫秒，范围 20 至 8000，其他字段见第 3 章。</li>
+<li>解析同为 EXT TAG 0x01 的响应。set_state=0 成功，1 失败。需要时用 EXT TAG 0x02 回读。</li>
+<li>停止时保留所需配置，设置 enable=0，再发 EXT TAG 0x01。</li>
+</ol>
+<p>设置响应只说明参数写入结果，读取命令只返回配置。SRT 实际连接和收流情况以接收端为准。0x5c 用于 RTMP。</p>
+<h3 id="rtmp-network-transmission">6.3 RTMP 推流与连接状态</h3>
+<p>使用 <a href="#section-161">3.31</a> 的 0x36 和 app_set_rtmp_ext_t 设置 URL、认证信息、推流开关和上电选项。每片 VALUE 为 246 字节。enable=1 启用，0 禁用。PowerOnPushEn=1 上电推流，0 不启用。</p>
+<ol>
+<li>填写目标 SN、有效 URL 和认证信息，设置 enable=1，按需配置 PowerOnPushEn，发送 0x36。</li>
+<li>每片最多 128 字节 URL 内容。从 url_offset=0 开始依次递增，保持 url_size 和控制字段一致。每片收到响应后才发下一片。URL 正文最多 511 字节。见 <a href="#section-161">3.31</a>。</li>
+<li>通过 <a href="#section-167">0x37</a> 回读，按 url_size 和 url_offset 重组 URL，检查地址、推流开关和上电选项。</li>
+<li>通过 <a href="#section-191">0x5c</a> 查询 ConnectState。2 表示已连接，其他值见 3.43。设备不主动推送，建议每秒查询一次。</li>
+<li>停止时沿用同一扩展格式发送 0x36，enable=0，并按需设置上电推流选项。</li>
+</ol>
+<p>0x36 返回成功仅代表参数设置成功。服务器连接状态以 0x5c 为准，保存的参数可用 0x37 回读。</p>
+<p><a href="#top">返回顶部</a> · <a href="https://github.com/captainm0xff-tech/Q03ZW/blob/main/LICENSE">英文原版许可</a></p>
+</article>
+<footer><a href="#top" id="back"></a>　·　<a href="https://github.com/captainm0xff-tech/Q03ZW/blob/main/CHANGELOG.md" id="log"></a>　·　Q03ZW V1.0</footer></main>
+</div>
+
+<script>
+'use strict';
+const el=id=>document.getElementById(id),root=document.documentElement;
+const article=document.querySelector('article'),toc=el('toc'),query=el('query'),menu=el('menu'),language=el('lang');
+let rows=[],active='',chinese=root.lang==='zh-CN',pending=false;
+const t=(a,b)=>chinese?a:b;
+const compact=()=>matchMedia('(max-width:940px)').matches;
+function drawer(open){
+ document.body.classList.toggle('open',open);
+ menu.setAttribute('aria-expanded',String(open));
+}
+function updateLanguage(){
+ language.textContent=t('English','简体中文');
+ language.href=el('alternate')?'?lang='+t('en','zh')+(active?'#'+active:''):t('en.html','index.html')+(active?'#'+active:'');
+}
+function renderNav(){
+ const term=query.value.trim().toLowerCase(),words=term.split(/\s+/);
+ const hits=rows.filter(r=>words.every(w=>r.search.includes(w)));
+ hits.sort((a,b)=>Number(b.title.toLowerCase().includes(term))-Number(a.title.toLowerCase().includes(term)));
+ toc.replaceChildren();
+ el('hint').textContent=term?t('匹配章节 · ','RESULTS · ')+hits.length:t('目录','CONTENTS');
+ for(const r of hits){
+  const a=document.createElement('a'),span=document.createElement('span');
+  const tag=r.title.match(/0x[\da-f]+/i);
+  a.href='#'+r.id; a.className='lv'+r.level;
+  span.textContent=r.title.replace(/\s*[(（]TAG 0x[\da-f]+[)）]$/i,'').replace(/^0x[\da-f]+ · /i,'');
+  a.append(span);
+  if(tag&&!span.textContent.includes(tag[0])){
+   const c=document.createElement('code');c.textContent=tag[0];a.append(c);
+  }
+  if(term&&!r.title.toLowerCase().includes(term)){
+   const i=r.body.toLowerCase().indexOf(words[0]);
+   const s=document.createElement('small');
+   s.textContent=(i>14?'…':'')+r.body.slice(Math.max(i-14,0),Math.max(i,0)+58)+'…';span.append(s);
+  }
+  if(r.id===active){a.classList.add('on');a.setAttribute('aria-current','location')}
+  toc.append(a);
+ }
+ if(!hits.length){const p=document.createElement('p');p.textContent=t('没有匹配的章节，请换用字段名或命令编号。','No matches. Try a field name or command ID.');toc.append(p)}
+ toc.scrollTop=0;
+}
+function sync(){
+ pending=false;
+ const current=rows.filter(r=>r.node.getBoundingClientRect().top<125).pop();
+ let id=current?current.id:'';
+ if(scrollY+innerHeight>=document.body.scrollHeight-3&&rows.length)id=rows.at(-1).id;
+ if(active===id)return;
+ active=id;updateLanguage();
+ toc.querySelectorAll('.on').forEach(a=>{a.classList.remove('on');a.removeAttribute('aria-current')});
+ const a=Array.from(toc.children).find(x=>x.hash==='#'+active);
+ if(a){
+  a.classList.add('on');a.setAttribute('aria-current','location');
+  if(!query.value&&!compact()){
+   const box=toc.getBoundingClientRect(),pos=a.getBoundingClientRect();
+   if(pos.top<box.top||pos.bottom>box.bottom)toc.scrollTop+=pos.top-box.top-box.height*.33;
+  }
+ }
+}
+function setup(){
+ root.lang=t('zh-CN','en');document.title=article.querySelector('h1').textContent;
+ el('crumb').textContent=t('开发者文档','Developer documentation');
+ menu.setAttribute('aria-label',t('目录与搜索','Contents and search'));
+ el('print').textContent=t('打印','Print');
+ el('back').textContent=t('返回顶部 ↑','Back to top ↑');el('log').textContent=t('更新记录','Changelog');
+ query.placeholder=t('搜索命令、字段或正文','Search commands or fields');query.setAttribute('aria-label',query.placeholder);
+ query.value='';rows=[];active='';
+ for(const h of article.querySelectorAll('h2,h3,h4')){
+  let n=h.nextElementSibling,body='';
+  while(n&&!/^H[234]$/.test(n.tagName)){body+=' '+n.textContent;n=n.nextElementSibling}
+  body=body.replace(/\s+/g,' ').trim();
+  const title=h.textContent;
+  rows.push({title,id:h.id,level:h.tagName[1],node:h,body,search:(title+' '+body).toLowerCase()});
+  const a=document.createElement('a');a.className='perma';a.href='#'+h.id;a.textContent='#';a.setAttribute('aria-label',t('章节链接','Section link')+' · '+title);h.append(a);
+ }
+ for(const table of article.querySelectorAll('table')){
+  const box=document.createElement('div');box.className='box';table.replaceWith(box);box.append(table);
+ }
+ for(const pre of article.querySelectorAll('pre')){
+  const code=pre.querySelector('code'),wrapper=document.createElement('section'),tools=document.createElement('div'),copy=document.createElement('button');
+  wrapper.className='code';tools.textContent=code.className.replace('language-','').toUpperCase()||'TEXT';
+  copy.textContent=t('复制','Copy');tools.append(copy);pre.replaceWith(wrapper);wrapper.append(tools,pre);
+  copy.onclick=async()=>{
+   try{await navigator.clipboard.writeText(code.textContent);copy.textContent=t('已复制','Copied')}
+   catch{const sel=getSelection(),range=document.createRange();range.selectNodeContents(code);sel.removeAllRanges();sel.addRange(range);copy.textContent=t('请复制选中内容','Copy selection')}
+   setTimeout(()=>copy.textContent=t('复制','Copy'),1800)
+  }
+ }
+ renderNav();updateLanguage();
+ const target=el(location.hash.slice(1));if(target&&article.contains(target))target.scrollIntoView();
+ sync();
+}
+menu.onclick=()=>drawer(!document.body.classList.contains('open'));
+el('shade').onclick=()=>drawer(false);el('print').onclick=()=>window.print();
+toc.onclick=e=>{if(e.target.closest('a'))drawer(false)};
+query.oninput=renderNav;
+query.onkeydown=e=>{if(e.key==='Enter'&&toc.querySelector('a')){toc.querySelector('a').click();query.blur()}};
+document.addEventListener('keydown',e=>{
+ if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&document.activeElement!==query){e.preventDefault();if(compact())drawer(true);query.focus();query.select()}
+ if(e.key==='Escape'){if(query.value){query.value='';renderNav()}else{query.blur();drawer(false)}}
+});
+window.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(sync)}},{passive:true});
+window.addEventListener('resize',()=>{if(!compact())drawer(false);sync()});
+if(el('alternate')){
+ const zh=article.innerHTML,en=el('alternate').innerHTML;
+ function choose(english){chinese=!english;article.innerHTML=english?en:zh;setup()}
+ if(new URLSearchParams(location.search).get('lang')==='en'){chinese=false;article.innerHTML=en}
+ language.onclick=e=>{
+  e.preventDefault();const id=active;const url=new URL(location.href);url.searchParams.set('lang',t('en','zh'));url.hash=id;
+  try{history.replaceState(null,'',url)}catch{location.hash=id}
+  choose(chinese);if(!id)window.scrollTo(0,0)
+ }
+}
+setup();
+</script></body></html>
